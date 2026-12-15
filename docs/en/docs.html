@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EWE Pop technical documentation: Hermes API, events, security</title>
+    <meta name="description" content="How EWE Pop connects to a Hermes agent: API calls (runs, SSE stream, approvals, sessions), the life of a mission, the local webhook, dashboard files, the system keychain and signed updates." />
+    <link rel="canonical" href="https://maximelebatardsartre.github.io/ework/en/docs.html" />
+    <link rel="alternate" hreflang="fr" href="https://maximelebatardsartre.github.io/ework/docs.html" />
+    <link rel="alternate" hreflang="en" href="https://maximelebatardsartre.github.io/ework/en/docs.html" />
+    <link rel="alternate" hreflang="ar" href="https://maximelebatardsartre.github.io/ework/ar/docs.html" />
+    <link rel="alternate" hreflang="x-default" href="https://maximelebatardsartre.github.io/ework/docs.html" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#131d22" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:locale:alternate" content="ar_DZ" />
+    <meta property="og:site_name" content="EWE Pop" />
+    <meta property="og:title" content="EWE Pop technical documentation" />
+    <meta property="og:description" content="Hermes API, event stream, approvals, webhook, files, security: everything EWE Pop calls, listens to and keeps." />
+    <meta property="og:url" content="https://maximelebatardsartre.github.io/ework/en/docs.html" />
+    <meta property="og:image" content="https://maximelebatardsartre.github.io/ework/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../assets/favicon-DaZ834CY.svg" type="image/svg+xml" />
+    <link rel="preload" href="../fonts/grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "TechArticle",
+            "headline": "EWE Pop technical documentation",
+            "description": "EWE Pop’s architecture and its integration with a Hermes agent’s API: runs, SSE stream, approvals, sessions, local webhook, files, security.",
+            "inLanguage": "en",
+            "proficiencyLevel": "Expert",
+            "dependencies": "Hermes agent (Nous Research) with its API server",
+            "about": { "@id": "https://maximelebatardsartre.github.io/ework/#app" },
+            "author": { "@type": "Organization", "name": "eSpri Studio" },
+            "publisher": { "@type": "Organization", "name": "EWE Works", "url": "https://ewe.works" },
+            "url": "https://maximelebatardsartre.github.io/ework/en/docs.html",
+            "image": "https://maximelebatardsartre.github.io/ework/og.png"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "EWE Pop", "item": "https://maximelebatardsartre.github.io/ework/en/" },
+              { "@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://maximelebatardsartre.github.io/ework/en/docs.html" }
+            ]
+          }
+        ]
+      }
+    </script>
+    <script type="module" crossorigin src="../assets/menu-Dmudwn1U.js"></script>
+    <script type="module" crossorigin src="../assets/docs-DNtZnR5s.js"></script>
+    <link rel="stylesheet" crossorigin href="../assets/menu-DJhoHVxU.css">
+    <link rel="stylesheet" crossorigin href="../assets/docs-CJlj5MZQ.css">
+  </head>
+  <body class="docs">
+    <a class="skip" href="#doc">Skip to content</a>
+
+    <header class="nav" data-nav>
+      <a class="brand" href="./" aria-label="EWE Pop, home">
+        <svg viewBox="0 0 240 194" aria-hidden="true"><path fill="currentColor" d="M148.3 19.7 121 58.7a1 1 0 0 1-1.7 0L90 20.8a8.4 8.4 0 0 0-12.8-.8L18.5 80.6a9 9 0 0 0 0 12.5l70.4 72.6a43.4 43.4 0 0 0 62.3 0l70.3-72.6a9 9 0 0 0 0-12.5l-60-62a8.4 8.4 0 0 0-13.2 1.1Z" /></svg>
+        <span>EWE Pop</span>
+      </a>
+      <nav class="menu" id="menu" aria-label="Main menu">
+        <a href="./">Overview</a>
+        <a href="./docs.html" aria-current="page">Documentation</a>
+        <a href="https://ewe.works" rel="noopener">EWE Works</a>
+        <a class="btn btn-main menu-dl" href="./#telecharger">Download EWE Pop</a>
+        <div class="langs" role="group" aria-label="Langue · Language · اللغة">
+          <a href="../docs.html" hreflang="fr" lang="fr">FR</a>
+          <a href="./docs.html" hreflang="en" lang="en" aria-current="true">EN</a>
+          <a href="../ar/docs.html" hreflang="ar" lang="ar">عربي</a>
+        </div>
+      </nav>
+      <a class="btn btn-main btn-sm nav-dl" href="./#telecharger">Download</a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open the menu" data-burger><span></span><span></span></button>
+    </header>
+
+    <div class="doc-shell">
+      <aside class="toc" aria-label="Contents">
+        <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" data-toc-toggle>
+          <span>Contents</span><b data-toc-current>Overview</b>
+        </button>
+        <div class="toc-body" id="toc-list">
+          <label class="toc-search"><span class="sr">Filter the contents</span><input type="search" placeholder="Filter…" data-toc-filter /></label>
+          <nav data-toc></nav>
+        </div>
+      </aside>
+
+      <main class="doc" id="doc">
+        <header class="doc-head">
+          <nav class="doc-tabs" aria-label="Documentation">
+            <a href="./docs.html" aria-current="page">Under the hood</a>
+            <a href="./animations.html">The animations</a>
+          </nav>
+          <p class="kicker">Technical documentation · EWE Pop <span data-version>0.1</span></p>
+          <h1>EWE Pop under the hood</h1>
+          <p class="lede">EWE Pop is a desktop client for the API of a <a href="https://github.com/NousResearch/hermes-agent" rel="noopener">Hermes</a> agent (Nous Research). This page describes exactly what it calls, what it listens to, what it keeps and how it protects it. It is written for people who host an agent, integrate it or audit it.</p>
+          <div class="pills"><span>Tested with Hermes 0.23.x</span><span>Tauri 2 · Rust · Svelte 5</span><span>Windows 10+ · macOS 11+</span></div>
+        </header>
+
+        <!-- ===================================================== -->
+        <section id="architecture">
+          <h2>Overview</h2>
+          <p>EWE Pop is a <strong>Tauri 2</strong> application: a <strong>Rust</strong> core and two web windows (WebView2 on Windows, WKWebView on macOS) written in <strong>Svelte 5</strong> and TypeScript.</p>
+          <ul>
+            <li><strong>Only the Rust core touches the network, secrets and files.</strong> The windows' content security policy allows only Tauri’s internal channel (<code>connect-src ipc: http://ipc.localhost</code>): the interface cannot reach any server, even if compromised.</li>
+            <li><strong>The companion window</strong> is transparent, always on top and lets clicks through, except over Pop. It draws the character and its bubble.</li>
+            <li><strong>The main window</strong> brings together Chat, Activity, Missions, Files, Progress, Look and Settings. After each update it opens “What’s new” (available again from Settings › System).</li>
+            <li>The core talks to the agent, turns its event stream into a mission state, and sends it to both windows through Tauri events (<code>mission-update</code>, <code>agent-event</code>).</li>
+          </ul>
+          <figure class="diagram" aria-label="Architecture: the windows, the Rust core, the agent">
+            <div class="d-col">
+              <div class="d-box"><b>Companion window</b><span>character, bubble, brain</span></div>
+              <div class="d-box"><b>Main window</b><span>chat, missions, files</span></div>
+            </div>
+            <div class="d-link"><span>Tauri IPC</span><i></i></div>
+            <div class="d-box d-core"><b>Rust core</b><span>HTTP client · SSE stream · keychain · webhook · updates</span></div>
+            <div class="d-link"><span>HTTPS or private HTTP</span><i></i></div>
+            <div class="d-col">
+              <div class="d-box"><b>Agent API</b><span>port 8642 · /v1/runs · /api/*</span></div>
+              <div class="d-box"><b>Dashboard</b><span>port 9119 · /api/files</span></div>
+            </div>
+          </figure>
+        </section>
+
+        <section id="prerequis">
+          <h2>Agent-side requirements</h2>
+          <p>EWE Pop talks to the Hermes <strong>API server</strong>, which is disabled by default. In the agent’s <code>~/.hermes/.env</code>, or in its container’s environment variables (see <a href="#heberger">Depending on your hosting</a>):</p>
+          <pre><code><span class="k">API_SERVER_ENABLED</span>=true
+<span class="k">API_SERVER_KEY</span>=<span class="s">&lt;a long random key&gt;</span></code></pre>
+          <p>The default port is <code>8642</code>. EWE Pop then checks that the server advertises the capabilities it needs: <code>run_submission</code>, <code>run_status</code>, <code>run_events_sse</code>, <code>run_stop</code> and <code>run_approval_response</code> (or its former name <code>run_approval</code>).</p>
+        </section>
+
+        <section id="heberger">
+          <h2>Depending on your hosting</h2>
+          <p>EWE Pop needs two things: an <strong>address</strong> where the agent’s API answers from your computer, and the <strong>key</strong> <code>API_SERVER_KEY</code>. The variables are the same everywhere; only the place where you set them changes. In a container, the panel’s variables take precedence over <code>/opt/data/.env</code>, and the agent cannot change them itself: it tells you what to enter.</p>
+          <div class="table">
+            <table>
+              <thead><tr><th>Variable</th><th>Value</th><th>Role</th></tr></thead>
+              <tbody>
+                <tr><td><code>API_SERVER_ENABLED</code></td><td><code>true</code></td><td>Opens the API (closed by default).</td></tr>
+                <tr><td><code>API_SERVER_KEY</code></td><td><code>openssl rand -hex 32</code></td><td>The key EWE Pop sends. Keep the existing one: other tools may use it.</td></tr>
+                <tr><td><code>API_SERVER_HOST</code></td><td><code>0.0.0.0</code></td><td>Listens beyond the machine. Required in a container; defaults to <code>127.0.0.1</code>.</td></tr>
+                <tr><td><code>API_SERVER_PORT</code></td><td><code>8642</code></td><td>The port, to publish in a container.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table">
+            <table>
+              <thead><tr><th>Hosting</th><th>Where to set the variables</th><th>Making the API reachable</th></tr></thead>
+              <tbody>
+                <tr><td>Direct install (Linux, macOS, WSL)</td><td><code>~/.hermes/.env</code>, then restart <code>hermes gateway</code></td><td>Same network: <code>http://&lt;IP&gt;:8642</code>. Otherwise, an SSH tunnel, Tailscale or an HTTPS proxy.</td></tr>
+                <tr><td>Docker, docker compose</td><td><code>-e</code> or the <code>environment:</code> block (take precedence), or <code>/opt/data/.env</code></td><td>Publish the port: <code>-p 8642:8642</code> or <code>ports: ["8642:8642"]</code>.</td></tr>
+                <tr><td>Coolify</td><td>The service › <b>Environment Variables</b>, then <b>Redeploy</b></td><td><b>Domains</b>: a domain that targets the container’s port, for example <code>https://agent.example.com:8642</code> (the <code>:8642</code> tells Coolify which port to serve).</td></tr>
+                <tr><td>Hostinger (Hermes Agent template)</td><td><b>Docker Manager</b> › the Hermes project › the compose file, <code>environment</code> block, then redeploy. Managed Hermes: <b>Hermes › Manage › Save &amp; redeploy</b>.</td><td>Publish <code>8642</code> in the compose file. Safest: Tailscale on the VPS and the computer, or an SSH tunnel. A public address requires an HTTPS domain behind a proxy.</td></tr>
+                <tr><td>Dokploy, Railway and other panels</td><td>The service’s <b>Variables</b> or <b>Environment</b> tab</td><td>A service domain that targets port <code>8642</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Without a public HTTPS address</h3>
+          <p>EWE Pop refuses HTTP to a public address: the key would travel in plain text. Two simple ways to do without one:</p>
+          <ul>
+            <li><strong>Tailscale</strong> on the server and on the computer: the server’s address starts with <code>100.</code> and stays private, so HTTP is accepted (<code>http://100.x.y.z:8642</code>).</li>
+            <li><strong>An SSH tunnel</strong>, with the port published on the server: <code>ssh -N -L 8642:127.0.0.1:8642 user@server</code>, then <code>http://127.0.0.1:8642</code> in EWE Pop.</li>
+          </ul>
+          <p>The API gives access to all of the agent’s tools, terminal included. A long key, and HTTPS or a private network: never an API open to the internet over HTTP.</p>
+          <h3>What the agent should give you back</h3>
+          <p>“Ask my agent”, in EWE Pop, copies an instruction that does everything above. The agent replies with a few lines on what is left for you to do, then with a single line:</p>
+          <pre><code><span class="u">ework://connect?url=</span><span class="s">&lt;address&gt;</span><span class="u">&amp;key=</span><span class="s">&lt;key&gt;</span></code></pre>
+          <p>In a container, the key often lives in the panel’s variables, which the agent’s terminal cannot see (only those listed in <code>terminal.env_passthrough</code> reach it). The agent then returns the line without <code>&amp;key=</code>: EWE Pop finds the address, then asks you for the key, which you copy from the panel. For files, the line is <code>ework://files?url=&lt;address&gt;&amp;user=&lt;username&gt;</code>, without a password (see <a href="#fichiers">Agent files</a>).</p>
+          <p>To check by hand: <code>curl &lt;address&gt;/health</code> should answer, then <code>curl -H "Authorization: Bearer &lt;key&gt;" &lt;address&gt;/v1/capabilities</code>. Hermes reference: <a href="https://hermes-agent.nousresearch.com/docs/user-guide/features/api-server" rel="noopener">API server</a>, <a href="https://hermes-agent.nousresearch.com/docs/user-guide/docker" rel="noopener">Docker</a>.</p>
+        </section>
+
+        <section id="relier">
+          <h2>Connecting EWE Pop: <code>ework://connect</code></h2>
+          <p>The simplest way is to ask the agent to set itself up and reply with one line. EWE Pop finds it anywhere in the pasted text, case-insensitively:</p>
+          <pre><code><span class="u">ework://connect?url=</span><span class="s">https://agent.example.com</span><span class="u">&amp;key=</span><span class="s">sk-…</span></code></pre>
+          <div class="table">
+            <table>
+              <thead><tr><th>Parameter</th><th>Alias</th><th>Role</th></tr></thead>
+              <tbody>
+                <tr><td><code>url</code></td><td><code>address</code>, <code>adresse</code></td><td>The API address. Without a scheme: HTTP for a private host, HTTPS otherwise.</td></tr>
+                <tr><td><code>key</code></td><td><code>cle</code></td><td>The value of <code>API_SERVER_KEY</code>. A <code>Bearer </code> prefix is removed.</td></tr>
+                <tr><td><code>port</code></td><td></td><td>Port, if the address does not include one (8642 by default).</td></tr>
+                <tr><td><code>profile</code></td><td><code>profil</code></td><td>Hermes profile, served under <code>/p/&lt;profile&gt;/</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Values are decoded (<code>%xx</code>, <code>&amp;amp;</code>). Without an <code>ework://</code> line, EWE Pop also reads labelled lines (“Address: …”, “Key: …”) or <code>.env</code> variables. <strong>The key goes straight into the system keychain</strong>: it is never written to a file or shown to the interface.</p>
+
+          <h3 id="adresses">Address rules and transport</h3>
+          <ul>
+            <li>Only <code>http</code> and <code>https</code> are accepted. An address with credentials (<code>user@</code>), a query or a fragment is refused.</li>
+            <li><strong>HTTP is only allowed to a private network</strong>: loopback, <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, <code>192.168.0.0/16</code>, <code>100.64.0.0/10</code> (Tailscale and CGNAT), and their IPv6-mapped forms. A public IP over HTTP is refused outright.</li>
+            <li><strong>DNS guard</strong>: for a name over HTTP, a dedicated resolver resolves the name on every connection, refuses if even one address is public, and only connects to the checked addresses. A name that changed target between two requests cannot leak the key.</li>
+            <li>No redirect is followed and no proxy is used. Connection within 8 s at most, request within 20 s.</li>
+            <li>Authentication is <code>Authorization: Bearer &lt;key&gt;</code>, set only on the requests that need it: <code>/health</code> is called without a key.</li>
+          </ul>
+
+          <h3 id="test">The connection test</h3>
+          <ol class="steps-list">
+            <li><code>GET /health</code> without a key: does a server answer, and is it really Hermes?</li>
+            <li><code>GET /v1/capabilities</code> with the key: is the key accepted, are the capabilities there?</li>
+            <li><code>GET /v1/models</code>: the agent’s model, for display.</li>
+          </ol>
+          <p>Each step has its duration and response code, visible in <em>Settings › Agent › Connection log</em>.</p>
+        </section>
+
+        <section id="mission">
+          <h2>Life of a mission</h2>
+          <p>A mission is a Hermes <em>run</em>. EWE Pop creates it, follows its event stream and queries its state when the stream goes quiet.</p>
+          <div class="seq" aria-label="Sequence of a mission">
+            <div class="seq-row"><span class="who">EWE Pop</span><code>POST /v1/runs</code><span class="what">{ input, session_id } · Idempotency-Key</span></div>
+            <div class="seq-row back"><span class="who">Agent</span><code>202</code><span class="what">{ run_id }</span></div>
+            <div class="seq-row"><span class="who">EWE Pop</span><code>GET /v1/runs/{id}/events</code><span class="what">Accept: text/event-stream</span></div>
+            <div class="seq-row back"><span class="who">Agent</span><code>tool.started · message.delta · …</code><span class="what">SSE stream, ping every 10 s</span></div>
+            <div class="seq-row"><span class="who">EWE Pop</span><code>GET /v1/runs/{id}</code><span class="what">after 12 s without an event</span></div>
+            <div class="seq-row back"><span class="who">Agent</span><code>run.completed</code><span class="what">end of stream</span></div>
+          </div>
+          <ul>
+            <li>The body is <code>{"input": "…", "session_id": "…"}</code>. The <code>Idempotency-Key</code> header (a unique <code>run-…</code> identifier) prevents a mission from starting twice if the request is replayed.</li>
+            <li>When the stream resumes, EWE Pop sends <code>Last-Event-ID</code>: nothing is lost or replayed.</li>
+            <li>If the server has no event stream (404), EWE Pop falls back to the run’s state, queried every 2 s.</li>
+          </ul>
+
+          <h3 id="etats-mission">Mission states</h3>
+          <div class="table">
+            <table>
+              <thead><tr><th>State</th><th>Meaning</th></tr></thead>
+              <tbody>
+                <tr><td><code>idle</code></td><td>No mission.</td></tr>
+                <tr><td><code>sending</code></td><td>The creation request has gone out, with no reply yet.</td></tr>
+                <tr><td><code>running</code></td><td>The agent is working.</td></tr>
+                <tr><td><code>waiting</code></td><td>It is waiting for an approval or an answer.</td></tr>
+                <tr><td><code>done</code></td><td>Finished (<code>completed</code>).</td></tr>
+                <tr><td><code>failed</code></td><td>The agent failed (<code>failed</code>).</td></tr>
+                <tr><td><code>canceled</code></td><td>Stopped or interrupted (<code>canceled</code>, <code>interrupted</code>).</td></tr>
+                <tr><td><code>error</code></td><td>EWE Pop could not carry it through: network, key, unreadable response.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 id="resilience">Link resilience</h3>
+          <div class="table">
+            <table>
+              <thead><tr><th>Setting</th><th>Value</th></tr></thead>
+              <tbody>
+                <tr><td>Stream considered dead with no byte at all</td><td>45 s</td></tr>
+                <tr><td>Run state requested with no real event</td><td>12 s</td></tr>
+                <tr><td>Reconnections</td><td>1, 2, 4, 8, 15, then 30 s</td></tr>
+                <tr><td>Give up</td><td>after 20 failures in a row</td></tr>
+                <tr><td>Time given to the server to confirm a stop</td><td>10 s</td></tr>
+                <tr><td>Maximum length of an SSE line</td><td>4 MiB</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>During an outage, EWE Pop shows the <code>offline</code> state and a line “The agent is not responding, retrying…”. Stopping a mission sends <code>POST /v1/runs/{id}/stop</code>.</p>
+        </section>
+
+        <section id="evenements">
+          <h2>Events listened to</h2>
+          <p>The Hermes SSE stream sends named events. EWE Pop knows the ones below; an unknown event is kept in the log without breaking anything.</p>
+          <div class="table">
+            <table>
+              <thead><tr><th>Event</th><th>What EWE Pop does with it</th></tr></thead>
+              <tbody>
+                <tr><td><code>message.delta</code>, <code>assistant.delta</code></td><td>Appends the text to the reply; Pop writes.</td></tr>
+                <tr><td><code>message.interim</code>, <code>assistant.commentary</code></td><td>Step text, shown as what the agent is doing.</td></tr>
+                <tr><td><code>tool.started</code></td><td>New step; the brain picks the gesture from the tool.</td></tr>
+                <tr><td><code>tool.completed</code>, <code>tool.failed</code></td><td>Closes the step with its duration.</td></tr>
+                <tr><td><code>subagent.start</code>, <code>subagent.complete</code></td><td>Pop delegates.</td></tr>
+                <tr><td><code>approval.request</code></td><td>Approval request: see <a href="#accords">Approvals and questions</a>.</td></tr>
+                <tr><td><code>run.steered</code></td><td>The mission was redirected; Pop shows it.</td></tr>
+                <tr><td><code>run.completed</code></td><td>Mission finished; Pop celebrates.</td></tr>
+                <tr><td><code>run.failed</code></td><td>Failure; Pop apologises and gives the reason.</td></tr>
+                <tr><td><code>run.canceled</code>, <code>run.interrupted</code></td><td>Mission stopped.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>EWE Pop also produces its own events for the character: <code>run.started</code>, <code>control.pending</code>, <code>control.resolved</code>, <code>link.down</code>, <code>link.up</code> and <code>background</code>.</p>
+        </section>
+
+        <section id="accords">
+          <h2>Approvals and questions</h2>
+          <p>Before a sensitive action, Hermes pauses the run and waits for an answer. EWE Pop recognizes the two forms Hermes 0.23 returns in <code>GET /v1/runs/{id}</code>:</p>
+          <ul>
+            <li><strong><code>pending_controls</code></strong> (list or object): each request carries a <code>prompt_id</code>, a kind (<code>approval</code> or <code>clarify</code>) and the run’s <code>execution_generation</code>.</li>
+            <li><strong><code>status: "waiting_for_approval"</code></strong> with an <code>approval</code> object: the request may then have no identifier. EWE Pop gives it one, <code>unnamed:&lt;timestamp&gt;#&lt;round&gt;</code>, and tells each request apart from the next by round: a round starts when a request has been answered and the run resumes.</li>
+          </ul>
+          <p>When the state does not say what is being asked, EWE Pop uses the text of the <code>approval.request</code> event: the command, or its description.</p>
+          <pre><code><span class="c"># approve (once) or deny</span>
+<span class="f">POST</span> /v1/runs/{id}/approval
+{ <span class="s">"request_id"</span>: <span class="s">"p-7"</span>, <span class="s">"execution_generation"</span>: 3, <span class="s">"choice"</span>: <span class="s">"once"</span> }   <span class="c"># or "deny"</span>
+{ <span class="s">"choice"</span>: <span class="s">"once"</span> }   <span class="c"># when the server named no request</span>
+
+<span class="c"># answer a question</span>
+<span class="f">POST</span> /v1/runs/{id}/clarify
+{ <span class="s">"request_id"</span>: <span class="s">"p-8"</span>, <span class="s">"execution_generation"</span>: 3, <span class="s">"answer"</span>: <span class="s">"The Quotes folder"</span> }</code></pre>
+          <p class="callout"><b>Never without you.</b> Pop’s bubble opens on its own with the request and its buttons. If Pop is hidden (full screen, quiet hours, pause), <strong>a system notification</strong> gives the subject of the request, with its secrets masked, and the bubble reopens when Pop comes back.</p>
+        </section>
+
+        <section id="conversations">
+          <h2>Chats</h2>
+          <ul>
+            <li>A chat is a <strong>Hermes session</strong>. EWE Pop sends its identifier in <code>session_id</code>; it creates one, <code>ework-&lt;nanoseconds&gt;-&lt;n&gt;-&lt;pid&gt;</code>, and adopts the one the server returns if it names one. The identifier is forgotten when you switch agents.</li>
+            <li>The list of chats comes from the agent: <code>GET /api/sessions?limit=&amp;offset=</code>, in pages of 50. Sessions from scheduled tasks, hidden or archived sessions are not included. Chats from Telegram or the terminal can be read from EWE Pop.</li>
+            <li>Read a chat: <code>GET /api/sessions/{id}/messages</code>. Delete it: <code>DELETE /api/sessions/{id}</code>, then EWE Pop forgets it on its side.</li>
+          </ul>
+          <h3 id="historique">Local history</h3>
+          <p>EWE Pop keeps a summary of missions in <code>history.json</code>: at most 100 chats, 80 missions per chat, 4,000 characters per request, 40,000 per reply and 80 steps per mission. Writing goes through a temporary file that is then renamed: a sudden shutdown does not corrupt it.</p>
+          <p><strong>Masking before writing</strong>, in the request, the reply and each step: the <code>ework://connect</code> key, the <code>ework://files</code> password, any variable whose name is or ends with <code>KEY</code>, <code>APIKEY</code>, <code>PASSWORD</code>, <code>PASSWD</code>, <code>PWD</code>, <code>SECRET</code> or <code>TOKEN</code>, a “Password: …” even in Markdown, and <code>Bearer …</code> tokens. Each value becomes <code>•••</code>.</p>
+        </section>
+
+        <section id="cerveau">
+          <h2>The brain: from events to gestures</h2>
+          <p>The brain (<code>src/agent/brain.ts</code>, no DOM, tested) receives events and answers with an animation state and a text key, never with a hard-coded sentence. Tools are classified by name; the <code>mcp__</code> prefix of MCP tools is removed, and the first matching rule wins:</p>
+          <div class="table">
+            <table>
+              <thead><tr><th>Tool name</th><th>Gesture</th></tr></thead>
+              <tbody>
+                <tr><td><code>clarify</code></td><td>clarify</td></tr>
+                <tr><td><code>delegate_task</code>, <code>*subagent*</code></td><td>delegate</td></tr>
+                <tr><td><code>*search*</code>, <code>browser_*</code>, <code>computer_use</code>, <code>vision_analyze</code></td><td>search</td></tr>
+                <tr><td><code>read_*</code>, <code>*_read</code>, <code>web_extract</code>, <code>list_*</code>, <code>get_*</code></td><td>read</td></tr>
+                <tr><td><code>write_file</code>, <code>patch</code>, <code>create_*</code>, <code>*upload*</code></td><td>file</td></tr>
+                <tr><td><code>terminal</code>, <code>process_manage</code>, <code>execute_code</code>, <code>run_*</code></td><td>execute</td></tr>
+                <tr><td><code>todo*</code>, <code>memory</code>, <code>kanban_*</code>, <code>*note*</code></td><td>note</td></tr>
+                <tr><td><code>cronjob</code>, <code>*schedule*</code></td><td>wait</td></tr>
+                <tr><td><code>*send*</code>, <code>*mail*</code>, <code>*message*</code>, <code>notify</code></td><td>send</td></tr>
+                <tr><td>any other tool</td><td>connect</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>A read or an execution that touches numeric data (<code>.csv</code>, <code>.xlsx</code>, pandas, charts…) becomes <code>analyze</code>. Priorities, from highest to lowest: offline, one-off reactions, pending request, result (finished or failed), then the work in progress (tool, writing, last tool, delegation, thinking), then background activity. <strong>The mouse and the desktop always come before the brain</strong>, and the brain before autonomous life.</p>
+          <p>The animation engine plays more than 70 states, each written in time: anticipation, action, follow-through, settle, with entry, loop, variants and exit, on living layers (breathing, blinking, eyes that follow the mouse).</p>
+        </section>
+
+        <section id="fond">
+          <h2>Scheduled tasks and background activity</h2>
+          <ul>
+            <li><strong>Scheduled tasks</strong> (if enabled): every 60 s, <code>GET /api/jobs</code>. When a task has just run, EWE Pop reads <code>/api/sessions?source=cron&amp;limit=40</code> then the session’s messages to show what it replied. Actions on a task go through <code>POST /api/jobs/{id}/{action}</code>.</li>
+            <li><strong>Background activity</strong> (if enabled): every 60 s, <code>GET /health/detailed</code> gives the number of active runs started by other interfaces; EWE Pop shows it quietly.</li>
+          </ul>
+        </section>
+
+        <section id="webhook">
+          <h2>The EWE Pop webhook</h2>
+          <p>An agent script can notify EWE Pop whenever it decides to. EWE Pop then opens a small HTTP door on the computer; it <strong>never runs, opens or forwards</strong> anything it receives: it displays it.</p>
+          <pre><code><span class="f">curl</span> -sS -X POST http://&lt;this-computer&gt;:47800/notice \
+  -H <span class="s">"Authorization: Bearer $EWORK_TOKEN"</span> \
+  -H <span class="s">"Content-Type: application/json"</span> \
+  -d <span class="s">'{"title":"Backup","text":"Done in 42 s","level":"info"}'</span></code></pre>
+          <div class="table">
+            <table>
+              <thead><tr><th>Item</th><th>Value</th></tr></thead>
+              <tbody>
+                <tr><td>Route</td><td><code>POST /notice</code> only (otherwise 404 or 405)</td></tr>
+                <tr><td>Default port</td><td><code>47800</code></td></tr>
+                <tr><td>Token</td><td>32 random bytes in hexadecimal, stored in the keychain, compared in constant time (otherwise 401)</td></tr>
+                <tr><td>Listening</td><td><code>127.0.0.1</code>; <code>0.0.0.0</code> if “private network” is enabled. Public peer refused (403).</td></tr>
+                <tr><td>Sizes</td><td>headers 8 KiB, body 16 KiB (413), <code>Content-Length</code> required</td></tr>
+                <tr><td>Rate</td><td>12 open connections, 30 messages per minute, 8 s per connection</td></tr>
+                <tr><td>Fields</td><td><code>title</code> (or <code>subject</code>, <code>name</code>) 120 chars · <code>text</code> (or <code>message</code>, <code>body</code>, <code>content</code>) 4,000 chars · <code>level</code> (or <code>status</code>); plain text is also accepted</td></tr>
+                <tr><td>Retention</td><td>the last 50 messages, in <code>news.json</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>From a remote server, the simplest option is <strong>Tailscale</strong> on the server and on the computer: the computer’s address then starts with <code>100.</code> and stays private. EWE Pop itself copies the command and a ready-to-paste request for the agent.</p>
+        </section>
+
+        <section id="fichiers">
+          <h2>Agent files</h2>
+          <p>The Hermes API does not serve files: EWE Pop goes through the Hermes <strong>dashboard</strong> (<code>hermes dashboard</code>, port <code>9119</code> by default), protected by a username and a password.</p>
+          <div class="table">
+            <table>
+              <thead><tr><th>Call</th><th>Role</th></tr></thead>
+              <tbody>
+                <tr><td><code>GET /api/health</code>, <code>GET /api/auth/providers</code></td><td>Does the dashboard answer, which provider accepts a password?</td></tr>
+                <tr><td><code>POST /auth/password-login</code></td><td><code>{provider, username, password, next}</code>, opens a session</td></tr>
+                <tr><td><code>GET /api/auth/me</code></td><td>The linked account</td></tr>
+                <tr><td><code>GET /api/files?path=</code></td><td>Contents of a folder</td></tr>
+                <tr><td><code>GET /api/files/download</code></td><td>Read or download a file</td></tr>
+                <tr><td><code>POST /api/files/upload-stream</code></td><td>Upload a file (multipart)</td></tr>
+                <tr><td><code>POST /api/files/mkdir</code>, <code>DELETE /api/files</code></td><td>Create a folder, delete</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li>Only <code>hermes_session*</code> cookies are kept, <strong>in memory</strong>, and sent marked as sensitive. An expired session is reopened once, automatically.</li>
+            <li><strong>The connection is checked before it is saved</strong>: a wrong password never replaces a working link, and the stored password is only used for the address it was given for.</li>
+            <li>Limits: 200 MiB per download, 1 MiB to read a text in the window, 100 MiB per upload. Paths that go up (<code>..</code>) are refused.</li>
+            <li><strong>Open</strong> is only allowed for common documents, images, sounds and videos (pdf, docx, xlsx, md, csv, png, jpg, mp4…). Everything else is downloaded. On Windows, the file gets the “from the internet” mark (<code>Zone.Identifier</code>): Office opens it in Protected View.</li>
+          </ul>
+          <p>The agent can also grant access with one line: <code>ework://files?url=…&amp;user=…&amp;password=…</code>. EWE Pop reads it at the end of the mission, before masking the password in the history, and offers “Link files” in one click.</p>
+        </section>
+
+        <section id="securite">
+          <h2>Security and privacy</h2>
+          <h3 id="secrets">Secrets</h3>
+          <p>All secrets go into the <strong>system keychain</strong> (Windows Credential Manager, macOS Keychain), under the <code>works.ewe.ework</code> service:</p>
+          <div class="table">
+            <table>
+              <thead><tr><th>Account</th><th>Contents</th></tr></thead>
+              <tbody>
+                <tr><td><code>agent-api-key</code></td><td>The agent’s API key</td></tr>
+                <tr><td><code>files-password</code></td><td>The dashboard password</td></tr>
+                <tr><td><code>news-door</code></td><td>The webhook token</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>In Rust, a secret is a type that is never displayed: not in a log, not in an error. The connection log (300 lines of 700 characters, in memory only) removes the key, then applies the same masking as the history.</p>
+
+          <h3 id="donnees">What is written to the computer</h3>
+          <p>In the application’s configuration folder: <code>settings.json</code> (settings, look), <code>history.json</code> (missions), <code>progress.json</code> (counters, badges), <code>news.json</code> (webhook messages). No secret is stored there. <strong>No account, no telemetry</strong>: EWE Pop only contacts the agent you specify and the update address.</p>
+
+          <h3 id="maj">Signed updates</h3>
+          <p>At launch, then every 6 hours, EWE Pop reads <code>latest.json</code> from the latest release published on GitHub, over HTTPS. Each package is signed (minisign) and checked against the public key built into the application before it is installed. Never while an application is in full screen.</p>
+
+          <h3 id="observation">What EWE Pop looks at, and never</h3>
+          <ul>
+            <li>The program in the foreground, your presence (idle after 120 s), whether a sound is playing, whether a copy happened. <strong>Never the contents of the clipboard</strong>: only its sequence number changes.</li>
+            <li>No keystrokes kept; the optional listener only recognizes seven shortcuts. No screenshots.</li>
+            <li>Window and track titles only if you allow it; an excluded program is not even named.</li>
+            <li>Reading a window’s text is off by default, only at your request, program by program, through the system’s accessibility features. Never password managers, private browsing or a password field. 6,000 characters at most, shown before anything is sent, never kept.</li>
+          </ul>
+        </section>
+
+        <section id="bureau">
+          <h2>On the desktop</h2>
+          <ul>
+            <li><strong>Window edges</strong>: twice a second, the core reads the top edge of the visible windows on Pop’s screen, minus the parts hidden by windows in front. Pop walks on them, jumps and sits there.</li>
+            <li><strong>Click-through</strong>: the window ignores the mouse except over Pop. The cursor is read every 33 ms; the area that takes clicks follows the character.</li>
+            <li><strong>Discretion</strong>: in full screen (the system’s notification state, plus a window that covers the screen), during quiet hours or when a chosen program is running, Pop hides or moves to the other screen, and leaves the foreground.</li>
+            <li><strong>Several screens</strong>: the chosen screen is remembered by its name, otherwise the main screen; the stage is its work area, without the taskbar.</li>
+          </ul>
+        </section>
+
+        <section id="pile">
+          <h2>Tech stack</h2>
+          <div class="table">
+            <table>
+              <thead><tr><th>Layer</th><th>Choice</th></tr></thead>
+              <tbody>
+                <tr><td>Application</td><td>Tauri 2, Rust edition 2024; release profile with LTO, <code>opt-level = "s"</code>, symbols stripped</td></tr>
+                <tr><td>Network</td><td>reqwest 0.13 (system TLS), tokio, guarded DNS resolver</td></tr>
+                <tr><td>Secrets</td><td>keyring 3, native on Windows and Apple</td></tr>
+                <tr><td>Interface</td><td>Svelte 5, TypeScript 6, Vite 8</td></tr>
+                <tr><td>Animation</td><td>In-house SVG engine: poses evaluated frame by frame, living layers, objects and effects</td></tr>
+                <tr><td>Tauri plugins</td><td>updater, single-instance, opener, dialog, autostart, global-shortcut, notification</td></tr>
+                <tr><td>Systems</td><td>Windows 10 and 11 (64-bit, per-user install), macOS 11 and later (universal, beta)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="acp">
+          <h2>Coding agents: Claude Code, Codex, Gemini…</h2>
+          <p>Instead of a Hermes server, EWE Pop’s agent can be a coding agent that it starts on the computer, through the <a href="https://agentclientprotocol.com" rel="noopener">Agent Client Protocol</a> (ACP): JSON-RPC 2.0, one message per line, over the agent’s standard input and output.</p>
+          <div class="table">
+            <table>
+              <thead><tr><th>Agent</th><th>Command run</th></tr></thead>
+              <tbody>
+                <tr><td>Claude Code</td><td><code>npx -y @agentclientprotocol/claude-agent-acp</code></td></tr>
+                <tr><td>Codex</td><td><code>npx -y @agentclientprotocol/codex-acp</code></td></tr>
+                <tr><td>Gemini CLI</td><td><code>npx -y @google/gemini-cli --acp</code></td></tr>
+                <tr><td>Antigravity</td><td><code>agy acp</code> (Antigravity CLI; also found in <code>%LOCALAPPDATA%\agy\bin</code> or <code>~/.local/bin</code>), sign-in: <code>agy acp --login</code></td></tr>
+                <tr><td>GitHub Copilot</td><td><code>npx -y @github/copilot --acp</code></td></tr>
+                <tr><td>OpenCode, Qwen Code, Goose, Cursor Agent</td><td><code>opencode acp</code>, <code>npx -y @qwen-code/qwen-code --acp</code>, <code>goose acp</code>, <code>cursor-agent acp</code></td></tr>
+                <tr><td>Other agent</td><td>Any command that speaks ACP</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>Launch</strong>: through the system shell, in the chosen working folder (hidden cmd.exe on Windows, login shell on macOS to pick up your PATH). <code>npx</code> agents require Node.js and are downloaded on first launch. When EWE Pop closes or the agent is changed, the whole process tree is stopped.</li>
+            <li><strong>Exchange</strong>: <code>initialize</code> (protocol 1), <code>session/new</code> per chat, <code>session/prompt</code> per mission, <code>session/cancel</code> to stop. <code>session/update</code> messages become gestures: <code>tool_call</code> by kind (<code>read</code>, <code>edit</code>, <code>search</code>, <code>execute</code>, <code>fetch</code>…), <code>agent_message_chunk</code> for the reply, <code>plan</code> for the agent’s checklist.</li>
+            <li><strong>Approvals</strong>: <code>session/request_permission</code> appears in the bubble with “Allow”, “Always allow” (if the agent offers <code>allow_always</code>) and “Deny”.</li>
+            <li><strong>No access declared</strong>: <code>fs</code> and <code>terminal</code> set to <code>false</code>. The agent works with its own tools; EWE Pop neither reads nor writes files for it.</li>
+            <li><strong>Sign-in</strong>: the agent’s own, done once in a terminal (<code>claude</code>, <code>codex login</code>…). EWE Pop keeps no key for it; error <code>-32000</code> shows the command to run.</li>
+          </ul>
+        </section>
+
+        <section id="editeurs">
+          <h2>Following your agents in the editor</h2>
+          <p>Claude Code (terminal and VS Code), Codex, Antigravity, Gemini CLI and Cursor can notify EWE Pop at every step, without EWE Pop starting them: <em>Settings › Editors › Install relay</em>.</p>
+          <ul>
+            <li><strong>Where</strong>: <code>~/.claude/settings.json</code>, <code>~/.codex/hooks.json</code>, <code>~/.gemini/config/hooks.json</code> (Antigravity), <code>~/.gemini/settings.json</code> (Gemini CLI), <code>~/.cursor/hooks.json</code> (Cursor). EWE Pop first keeps a <code>.ework-backup</code> copy, adds its entries, and removes exactly those on request: they are recognized by their <code>/ework-hook/</code> address.</li>
+            <li><strong>Relay</strong>: EWE Pop itself, started by the agent with <code>ework --relay &lt;agent&gt; &lt;event&gt; &lt;port&gt;</code>. It reads what the agent passes to the hook on its input, forwards it to <code>http://127.0.0.1:47801/ework-hook/&lt;agent&gt;/&lt;event&gt;</code> with a 32-byte token read from the keychain (never written to the agent’s settings), prints the response and always exits with code 0. With EWE Pop closed, the agent carries on as normal: Antigravity receives <code>{"decision":"allow"}</code>, which hands control back to it.</li>
+            <li><strong>Antigravity</strong>: a set named <code>ework</code> in <code>~/.gemini/config/hooks.json</code> (<code>SessionStart</code>, <code>PreInvocation</code>, <code>PreToolUse</code>, <code>PostToolUse</code>, <code>Stop</code>). Antigravity has no approval request event: EWE Pop follows along without answering on its behalf. Its relays work in Antigravity CLI; the editor and the app do not always trigger them yet.</li>
+            <li><strong>Cursor</strong>: <code>~/.cursor/hooks.json</code> (<code>version: 1</code>), follow-only: EWE Pop does not answer its approval requests. The email address Cursor sends with each relay is never kept.</li>
+            <li><strong>Events</strong>: session start, request, <code>PreToolUse</code>, <code>PostToolUse</code>, failures, notifications, end; for Claude Code and Codex, also delegation to a subagent and its end, and context compaction. The Activity tab shows “Live in your editors”: project, current action described in words (“Running cargo test”, “Editing main.rs”), failures, duration. A single news item per session, updated on every turn.</li>
+            <li><strong>Task details</strong>: “Show details” on each live session gives the modified files (20 at most) and the commands run with their result (10 at most), reset with each new request.</li>
+            <li><strong>Approvals</strong>: the <code>PermissionRequest</code> from Claude Code and Codex waits for your answer in the bubble (up to 110 s) and returns in the form they expect; without an answer, the editor asks you as usual. Codex asks you to approve the relay once with <code>/hooks</code>.</li>
+            <li><strong>Claude Code questions</strong>: when approval requests go through EWE Pop, a question (<code>AskUserQuestion</code>) can be answered in one click in “Pending”; without an answer within 110 s, or with “Reply in Claude Code”, Claude asks it itself.</li>
+            <li><strong>Follow-up instruction</strong>: one per session, written in Activity. When the agent stops, it receives it and continues with it (Claude Code and Codex: <code>decision: block</code>; Gemini CLI: <code>decision: deny</code>; Cursor: <code>followup_message</code>). Only once, never when the agent is already resuming from an instruction (<code>stop_hook_active</code>), and nothing is sent before. Antigravity does not allow it.</li>
+            <li><strong>History</strong>: finished tasks stay on the computer (<code>watch-history.json</code>, 300 at most): agent, project, request, duration, files, commands, failures, never tool outputs. “Finished in your editors” section in Activity, with “Clear history”.</li>
+            <li><strong>End of task</strong>: beyond 30 s, a summary (“3 files changed · 1 command · 2 min”), and a system notification if Pop is hidden.</li>
+          </ul>
+        </section>
+
+        <section id="signaler">
+          <h2>Reporting a problem</h2>
+          <p>In EWE Pop, <em>Settings › Report a problem</em> (or “Report a problem…” in the menu of the icon near the clock) prepares the report:</p>
+          <ul>
+            <li>a title, what happened, how to reproduce it, up to six screenshots (PNG, JPG, WebP or GIF, 12 MB each), pasted with Ctrl+V or chosen;</li>
+            <li>on request, the connection log, without the key or passwords;</li>
+            <li>the EWE Pop version and the system, added automatically.</li>
+          </ul>
+          <p><strong>EWE Pop sends nothing itself.</strong> It writes <code>rapport.txt</code>, the screenshots and the log to a folder on the computer, opens your email app with the message ready for <code>contact@ewe.works</code>, and shows the folder so you can attach the files. Secrets are masked in the report just as in the history.</p>
+          <p>The subject always follows the same form, so the team can sort reports separately:</p>
+          <pre><code><span class="u">[EWORK-BUG]</span> v0.1.6 · Windows 11 · <span class="s">The bubble no longer opens</span></code></pre>
+          <p>Without EWE Pop at hand, write to <a href="mailto:contact@ewe.works?subject=%5BEWORK-BUG%5D%20v%3F%20%C2%B7%20system%20%C2%B7%20&amp;body=What%20happened%3A%0A%0AHow%20to%20reproduce%20it%3A%0A%0A%28Attach%20your%20screenshots.%20In%20EWE%20Pop%2C%20Settings%20%E2%80%BA%20Report%20a%20problem%20prepares%20this%20email%20for%20you.%29%0A">contact@ewe.works</a> with the same subject prefix.</p>
+        </section>
+
+        <section id="reference">
+          <h2>Call reference</h2>
+          <p>Every call EWE Pop makes to the agent, and nothing else.</p>
+          <div class="table">
+            <table>
+              <thead><tr><th>Method</th><th>Path</th><th>Use</th></tr></thead>
+              <tbody>
+                <tr><td>GET</td><td><code>/health</code></td><td>Probe, no key</td></tr>
+                <tr><td>GET</td><td><code>/health/detailed</code></td><td>Active background runs</td></tr>
+                <tr><td>GET</td><td><code>/v1/capabilities</code></td><td>Key and capabilities</td></tr>
+                <tr><td>GET</td><td><code>/v1/models</code></td><td>Model</td></tr>
+                <tr><td>POST</td><td><code>/v1/runs</code></td><td>Start a mission</td></tr>
+                <tr><td>GET</td><td><code>/v1/runs/{id}</code></td><td>Run state</td></tr>
+                <tr><td>GET</td><td><code>/v1/runs/{id}/events</code></td><td>SSE stream</td></tr>
+                <tr><td>POST</td><td><code>/v1/runs/{id}/stop</code></td><td>Stop</td></tr>
+                <tr><td>POST</td><td><code>/v1/runs/{id}/approval</code></td><td>Approve or deny</td></tr>
+                <tr><td>POST</td><td><code>/v1/runs/{id}/clarify</code></td><td>Answer a question</td></tr>
+                <tr><td>GET</td><td><code>/api/sessions</code></td><td>Chats</td></tr>
+                <tr><td>GET</td><td><code>/api/sessions/{id}/messages</code></td><td>Read a chat</td></tr>
+                <tr><td>DELETE</td><td><code>/api/sessions/{id}</code></td><td>Delete a chat</td></tr>
+                <tr><td>GET</td><td><code>/api/jobs</code></td><td>Scheduled tasks</td></tr>
+                <tr><td>POST</td><td><code>/api/jobs/{id}/{action}</code></td><td>Act on a task</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <aside class="doc-ewe">
+          <p class="kicker">Don’t program anything yourself</p>
+          <h2><strong>EWE Works</strong> designs your agent, programs it and connects it to EWE Pop.</h2>
+          <p>From the agent to its tools and its access to your software: we take care of everything.</p>
+          <a class="btn btn-main btn-lg" href="https://ewe.works" rel="noopener"><span><b>Discover EWE Works</b><small>ewe.works</small></span></a>
+        </aside>
+      </main>
+    </div>
+
+    <footer class="foot">
+      <div class="foot-brand">
+        <svg viewBox="0 0 240 194" aria-hidden="true"><path fill="currentColor" d="M148.3 19.7 121 58.7a1 1 0 0 1-1.7 0L90 20.8a8.4 8.4 0 0 0-12.8-.8L18.5 80.6a9 9 0 0 0 0 12.5l70.4 72.6a43.4 43.4 0 0 0 62.3 0l70.3-72.6a9 9 0 0 0 0-12.5l-60-62a8.4 8.4 0 0 0-13.2 1.1Z" /></svg>
+        <p><b>EWE Pop</b> · an <a href="https://ewe.works" rel="noopener">EWE Works</a> project<br />Developed by eSpri Studio. All rights reserved.</p>
+      </div>
+      <nav aria-label="Links">
+        <a href="./">Overview</a>
+        <a href="./animations.html">Animations</a>
+        <a href="https://github.com/maximelebatardsartre/ework">GitHub</a>
+        <a href="https://github.com/maximelebatardsartre/ework/blob/main/LICENCE-UTILISATION.md">License of use</a>
+        <a href="https://github.com/maximelebatardsartre/ework/blob/main/CONFIDENTIALITE.md">Privacy</a>
+        <a href="https://github.com/maximelebatardsartre/ework/blob/main/SECURITY.md">Security</a>
+        <a href="mailto:contact@ewe.works?subject=%5BEWORK-BUG%5D%20v%3F%20%C2%B7%20system%20%C2%B7%20&amp;body=What%20happened%3A%0A%0AHow%20to%20reproduce%20it%3A%0A%0A%28Attach%20your%20screenshots.%20In%20EWE%20Pop%2C%20Settings%20%E2%80%BA%20Report%20a%20problem%20prepares%20this%20email%20for%20you.%29%0A">Report a bug</a>
+      </nav>
+    </footer>
+  </body>
+</html>

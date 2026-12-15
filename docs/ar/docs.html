@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="ar-DZ" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>التوثيق التقني لـ EWE Pop: واجهة Hermes البرمجية، الأحداث، الأمان</title>
+    <meta name="description" content="كيف يرتبط EWE Pop بوكيل Hermes: استدعاءات الواجهة البرمجية (runs، تدفق SSE، الموافقات، الجلسات)، دورة المهمة، الـ webhook المحلي، ملفات لوحة التحكم، سلسلة مفاتيح النظام والتحديثات الموقّعة." />
+    <link rel="canonical" href="https://maximelebatardsartre.github.io/ework/ar/docs.html" />
+    <link rel="alternate" hreflang="fr" href="https://maximelebatardsartre.github.io/ework/docs.html" />
+    <link rel="alternate" hreflang="en" href="https://maximelebatardsartre.github.io/ework/en/docs.html" />
+    <link rel="alternate" hreflang="ar" href="https://maximelebatardsartre.github.io/ework/ar/docs.html" />
+    <link rel="alternate" hreflang="x-default" href="https://maximelebatardsartre.github.io/ework/docs.html" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#131d22" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="ar_DZ" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:site_name" content="EWE Pop" />
+    <meta property="og:title" content="التوثيق التقني لـ EWE Pop" />
+    <meta property="og:description" content="واجهة Hermes البرمجية، تدفق الأحداث، الموافقات، الـ webhook، الملفات، الأمان: كل ما يستدعيه EWE Pop ويستمع إليه ويحتفظ به." />
+    <meta property="og:url" content="https://maximelebatardsartre.github.io/ework/ar/docs.html" />
+    <meta property="og:image" content="https://maximelebatardsartre.github.io/ework/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../assets/favicon-DaZ834CY.svg" type="image/svg+xml" />
+    <link rel="preload" href="../fonts/grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "TechArticle",
+            "headline": "التوثيق التقني لـ EWE Pop",
+            "description": "بنية EWE Pop وتكامله مع الواجهة البرمجية لوكيل Hermes: runs، تدفق SSE، الموافقات، الجلسات، الـ webhook المحلي، الملفات، الأمان.",
+            "inLanguage": "ar",
+            "proficiencyLevel": "Expert",
+            "dependencies": "وكيل Hermes (Nous Research) مع خادم API الخاص به",
+            "about": { "@id": "https://maximelebatardsartre.github.io/ework/ar/#app" },
+            "author": { "@type": "Organization", "name": "eSpri Studio" },
+            "publisher": { "@type": "Organization", "name": "EWE Works", "url": "https://ewe.works" },
+            "url": "https://maximelebatardsartre.github.io/ework/ar/docs.html",
+            "image": "https://maximelebatardsartre.github.io/ework/og.png"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "EWE Pop", "item": "https://maximelebatardsartre.github.io/ework/ar/" },
+              { "@type": "ListItem", "position": 2, "name": "التوثيق", "item": "https://maximelebatardsartre.github.io/ework/ar/docs.html" }
+            ]
+          }
+        ]
+      }
+    </script>
+    <script type="module" crossorigin src="../assets/menu-Dmudwn1U.js"></script>
+    <script type="module" crossorigin src="../assets/docs-DNtZnR5s.js"></script>
+    <link rel="stylesheet" crossorigin href="../assets/menu-DJhoHVxU.css">
+    <link rel="stylesheet" crossorigin href="../assets/docs-CJlj5MZQ.css">
+  </head>
+  <body class="docs">
+    <a class="skip" href="#doc">الانتقال إلى المحتوى</a>
+
+    <header class="nav" data-nav>
+      <a class="brand" href="./" aria-label="EWE Pop، الصفحة الرئيسية">
+        <svg viewBox="0 0 240 194" aria-hidden="true"><path fill="currentColor" d="M148.3 19.7 121 58.7a1 1 0 0 1-1.7 0L90 20.8a8.4 8.4 0 0 0-12.8-.8L18.5 80.6a9 9 0 0 0 0 12.5l70.4 72.6a43.4 43.4 0 0 0 62.3 0l70.3-72.6a9 9 0 0 0 0-12.5l-60-62a8.4 8.4 0 0 0-13.2 1.1Z" /></svg>
+        <span>EWE Pop</span>
+      </a>
+      <nav class="menu" id="menu" aria-label="القائمة الرئيسية">
+        <a href="./">التقديم</a>
+        <a href="./docs.html" aria-current="page">التوثيق</a>
+        <a href="https://ewe.works" rel="noopener">EWE Works</a>
+        <a class="btn btn-main menu-dl" href="./#telecharger">تنزيل EWE Pop</a>
+        <div class="langs" role="group" aria-label="Langue · Language · اللغة">
+          <a href="../docs.html" hreflang="fr" lang="fr">FR</a>
+          <a href="../en/docs.html" hreflang="en" lang="en">EN</a>
+          <a href="./docs.html" hreflang="ar" lang="ar" aria-current="true">عربي</a>
+        </div>
+      </nav>
+      <a class="btn btn-main btn-sm nav-dl" href="./#telecharger">تنزيل</a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="فتح القائمة" data-burger><span></span><span></span></button>
+    </header>
+
+    <div class="doc-shell">
+      <aside class="toc" aria-label="المحتويات">
+        <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" data-toc-toggle>
+          <span>المحتويات</span><b data-toc-current>نظرة عامة</b>
+        </button>
+        <div class="toc-body" id="toc-list">
+          <label class="toc-search"><span class="sr">تصفية المحتويات</span><input type="search" placeholder="تصفية…" data-toc-filter /></label>
+          <nav data-toc></nav>
+        </div>
+      </aside>
+
+      <main class="doc" id="doc">
+        <header class="doc-head">
+          <nav class="doc-tabs" aria-label="التوثيق">
+            <a href="./docs.html" aria-current="page">تحت الغطاء</a>
+            <a href="./animations.html">الرسوم المتحركة</a>
+          </nav>
+          <p class="kicker">التوثيق التقني · EWE Pop <span data-version>0.1</span></p>
+          <h1>EWE Pop من الداخل</h1>
+          <p class="lede">EWE Pop عميل مكتبي للواجهة البرمجية لوكيل <a href="https://github.com/NousResearch/hermes-agent" rel="noopener">Hermes</a> (Nous Research). تصف هذه الصفحة بدقة ما يستدعيه، وما يستمع إليه، وما يحتفظ به، وكيف يحميه. وهي موجّهة لمن يستضيف وكيلًا أو يدمجه أو يدقّقه.</p>
+          <div class="pills"><span>مُختبَر مع Hermes 0.23.x</span><span>Tauri 2 · Rust · Svelte 5</span><span>Windows 10+ · macOS 11+</span></div>
+        </header>
+
+        <!-- ===================================================== -->
+        <section id="architecture">
+          <h2>نظرة عامة</h2>
+          <p>EWE Pop تطبيق <strong>Tauri 2</strong>: نواة مكتوبة بـ <strong>Rust</strong> ونافذتا ويب (WebView2 على Windows، وWKWebView على macOS) مكتوبتان بـ <strong>Svelte 5</strong> وTypeScript.</p>
+          <ul>
+            <li><strong>نواة Rust وحدها تتعامل مع الشبكة والأسرار والملفات.</strong> لا تسمح سياسة أمان المحتوى في النوافذ إلا بالقناة الداخلية لـ Tauri (<code>connect-src ipc: http://ipc.localhost</code>): لا تستطيع الواجهة الوصول إلى أي خادم، حتى لو اختُرقت.</li>
+            <li><strong>نافذة الرفيق</strong> شفافة، تبقى دائمًا في المقدّمة وتمرّر النقرات، إلا فوق Pop. فيها تُرسم الشخصية وفقاعتها.</li>
+            <li><strong>النافذة الرئيسية</strong> تجمع المحادثة والنشاط والمهام والملفات والتقدّم والمظهر والإعدادات. بعد كل تحديث، تفتح «ما الجديد» (يمكن إعادة قراءته من الإعدادات › النظام).</li>
+            <li>تتحدث النواة مع الوكيل، وتحوّل تدفق أحداثه إلى حالة مهمة، وترسلها إلى النافذتين عبر أحداث Tauri (<code>mission-update</code>، <code>agent-event</code>).</li>
+          </ul>
+          <figure class="diagram" aria-label="البنية: النوافذ، نواة Rust، الوكيل">
+            <div class="d-col">
+              <div class="d-box"><b>نافذة الرفيق</b><span>الشخصية، الفقاعة، الدماغ</span></div>
+              <div class="d-box"><b>النافذة الرئيسية</b><span>المحادثة، المهام، الملفات</span></div>
+            </div>
+            <div class="d-link"><span>IPC Tauri</span><i></i></div>
+            <div class="d-box d-core"><b>نواة Rust</b><span>عميل HTTP · تدفق SSE · سلسلة المفاتيح · webhook · التحديثات</span></div>
+            <div class="d-link"><span>HTTPS أو HTTP خاص</span><i></i></div>
+            <div class="d-col">
+              <div class="d-box"><b>واجهة الوكيل البرمجية</b><span>المنفذ 8642 · /v1/runs · /api/*</span></div>
+              <div class="d-box"><b>لوحة التحكم</b><span>المنفذ 9119 · /api/files</span></div>
+            </div>
+          </figure>
+        </section>
+
+        <section id="prerequis">
+          <h2>المتطلبات من جهة الوكيل</h2>
+          <p>يتحدث EWE Pop مع <strong>خادم API</strong> الخاص بـ Hermes، وهو معطّل افتراضيًا. في الملف <code>~/.hermes/.env</code> لدى الوكيل، أو في متغيرات البيئة لحاويته (انظر <a href="#heberger">حسب الاستضافة</a>):</p>
+          <pre><code><span class="k">API_SERVER_ENABLED</span>=true
+<span class="k">API_SERVER_KEY</span>=<span class="s">&lt;a long random key&gt;</span></code></pre>
+          <p>المنفذ الافتراضي هو <code>8642</code>. يتحقق EWE Pop بعد ذلك من أن الخادم يعلن القدرات التي يحتاج إليها: <code>run_submission</code> و<code>run_status</code> و<code>run_events_sse</code> و<code>run_stop</code> و<code>run_approval_response</code> (أو اسمها القديم <code>run_approval</code>).</p>
+        </section>
+
+        <section id="heberger">
+          <h2>حسب الاستضافة</h2>
+          <p>يحتاج EWE Pop إلى أمرين: <strong>عنوان</strong> تستجيب عليه واجهة الوكيل البرمجية انطلاقًا من حاسوبك، و<strong>المفتاح</strong> <code>API_SERVER_KEY</code>. المتغيرات هي نفسها في كل مكان؛ وحده مكان ضبطها يتغيّر. داخل حاوية، تتقدّم متغيرات اللوحة على <code>/opt/data/.env</code>، ولا يستطيع الوكيل تغييرها بنفسه: يخبرك بما يجب إدخاله.</p>
+          <div class="table">
+            <table>
+              <thead><tr><th>المتغير</th><th>القيمة</th><th>الدور</th></tr></thead>
+              <tbody>
+                <tr><td><code>API_SERVER_ENABLED</code></td><td><code>true</code></td><td>يفتح الواجهة البرمجية (مغلقة افتراضيًا).</td></tr>
+                <tr><td><code>API_SERVER_KEY</code></td><td><code>openssl rand -hex 32</code></td><td>المفتاح الذي يرسله EWE Pop. احتفظ بالمفتاح الموجود: قد تستخدمه أدوات أخرى.</td></tr>
+                <tr><td><code>API_SERVER_HOST</code></td><td><code>0.0.0.0</code></td><td>الاستماع خارج الجهاز. ضروري داخل حاوية؛ القيمة الافتراضية <code>127.0.0.1</code>.</td></tr>
+                <tr><td><code>API_SERVER_PORT</code></td><td><code>8642</code></td><td>المنفذ، ويجب نشره داخل حاوية.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table">
+            <table>
+              <thead><tr><th>الاستضافة</th><th>أين تُضبط المتغيرات</th><th>جعل الواجهة البرمجية قابلة للوصول</th></tr></thead>
+              <tbody>
+                <tr><td>تثبيت مباشر (Linux، macOS، WSL)</td><td><code>~/.hermes/.env</code>، ثم إعادة تشغيل <code>hermes gateway</code></td><td>الشبكة نفسها: <code>http://&lt;IP&gt;:8642</code>. وإلا فنفق SSH أو Tailscale أو خادم وسيط HTTPS.</td></tr>
+                <tr><td>Docker، docker compose</td><td><code>-e</code> أو الكتلة <code>environment:</code> (لها الأولوية)، أو <code>/opt/data/.env</code></td><td>نشر المنفذ: <code>-p 8642:8642</code> أو <code>ports: ["8642:8642"]</code>.</td></tr>
+                <tr><td>Coolify</td><td>الخدمة › <b>Environment Variables</b>، ثم <b>Redeploy</b></td><td><b>Domains</b>: نطاق يوجَّه إلى منفذ الحاوية، مثلًا <code>https://agent.example.com:8642</code> (يخبر <code>:8642</code> أداة Coolify بالمنفذ الذي تخدمه).</td></tr>
+                <tr><td>Hostinger (قالب Hermes Agent)</td><td><b>Docker Manager</b> › مشروع Hermes › ملف compose، الكتلة <code>environment</code>، ثم إعادة النشر. Hermes المُدار: <b>Hermes › Manage › Save &amp; redeploy</b>.</td><td>انشر <code>8642</code> في ملف compose. الأكثر أمانًا: Tailscale على الخادم الافتراضي (VPS) وعلى الحاسوب، أو نفق SSH. العنوان العام يتطلب نطاقًا بـ HTTPS خلف خادم وسيط.</td></tr>
+                <tr><td>Dokploy وRailway ولوحات أخرى</td><td>تبويب <b>Variables</b> أو <b>Environment</b> للخدمة</td><td>نطاق للخدمة يوجَّه إلى المنفذ <code>8642</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>دون عنوان عام بـ HTTPS</h3>
+          <p>يرفض EWE Pop بروتوكول HTTP نحو عنوان عام: سيمرّ المفتاح عبره دون تشفير. طريقتان بسيطتان للاستغناء عنه:</p>
+          <ul>
+            <li><strong>Tailscale</strong> على الخادم وعلى الحاسوب: يبدأ عنوان الخادم بـ <code>100.</code> ويبقى خاصًا، ويُقبل فيه HTTP (<code>http://100.x.y.z:8642</code>).</li>
+            <li><strong>نفق SSH</strong>، مع نشر المنفذ على الخادم: <code>ssh -N -L 8642:127.0.0.1:8642 user@server</code>، ثم <code>http://127.0.0.1:8642</code> في EWE Pop.</li>
+          </ul>
+          <p>تمنح الواجهة البرمجية الوصول إلى كل أدوات الوكيل، بما فيها الطرفية. مفتاح طويل، وHTTPS أو شبكة خاصة: لا تفتح الواجهة البرمجية أبدًا على الإنترنت عبر HTTP.</p>
+          <h3>ما يجب أن يعيده إليك الوكيل</h3>
+          <p>يَنسخ الزر «اسأل وكيلي» في EWE Pop تعليمة تُنجز كل ما سبق. يردّ الوكيل ببضعة أسطر عمّا تبقّى عليك فعله، ثم بسطر واحد:</p>
+          <pre><code><span class="u">ework://connect?url=</span><span class="s">&lt;address&gt;</span><span class="u">&amp;key=</span><span class="s">&lt;key&gt;</span></code></pre>
+          <p>داخل حاوية، يوجد المفتاح غالبًا في متغيرات اللوحة، التي لا تراها طرفية الوكيل (لا يصلها إلا ما هو مُدرج في <code>terminal.env_passthrough</code>). عندها يعيد الوكيل السطر دون <code>&amp;key=</code>: يجد EWE Pop العنوان، ثم يطلب منك المفتاح، فتنسخه من اللوحة. بالنسبة إلى الملفات، السطر هو <code>ework://files?url=&lt;address&gt;&amp;user=&lt;username&gt;</code>، دون كلمة مرور (انظر <a href="#fichiers">ملفات الوكيل</a>).</p>
+          <p>للتحقق يدويًا: يجب أن يستجيب <code>curl &lt;address&gt;/health</code>، ثم <code>curl -H "Authorization: Bearer &lt;key&gt;" &lt;address&gt;/v1/capabilities</code>. مرجع Hermes: <a href="https://hermes-agent.nousresearch.com/docs/user-guide/features/api-server" rel="noopener">API server</a>، <a href="https://hermes-agent.nousresearch.com/docs/user-guide/docker" rel="noopener">Docker</a>.</p>
+        </section>
+
+        <section id="relier">
+          <h2>ربط EWE Pop: <code>ework://connect</code></h2>
+          <p>أبسط طريقة أن تطلب من الوكيل ضبط نفسه بنفسه والرد بسطر واحد. يعثر EWE Pop على هذا السطر في أي موضع من النص الملصوق، دون اعتبار لحالة الأحرف:</p>
+          <pre><code><span class="u">ework://connect?url=</span><span class="s">https://agent.example.com</span><span class="u">&amp;key=</span><span class="s">sk-…</span></code></pre>
+          <div class="table">
+            <table>
+              <thead><tr><th>المعامل</th><th>الأسماء البديلة</th><th>الدور</th></tr></thead>
+              <tbody>
+                <tr><td><code>url</code></td><td><code>address</code>، <code>adresse</code></td><td>عنوان الواجهة البرمجية. دون مخطط: HTTP لمضيف خاص، وHTTPS في غير ذلك.</td></tr>
+                <tr><td><code>key</code></td><td><code>cle</code></td><td>قيمة <code>API_SERVER_KEY</code>. تُحذف البادئة <code>Bearer </code> إن وُجدت.</td></tr>
+                <tr><td><code>port</code></td><td></td><td>المنفذ، إن لم يحدّده العنوان (8642 افتراضيًا).</td></tr>
+                <tr><td><code>profile</code></td><td><code>profil</code></td><td>ملف تعريف Hermes، يُخدَم تحت <code>/p/&lt;profile&gt;/</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>تُفكّ ترميزات القيم (<code>%xx</code>، <code>&amp;amp;</code>). في غياب سطر <code>ework://</code>، يقرأ EWE Pop أيضًا الأسطر الموسومة («العنوان: …»، «المفتاح: …») أو متغيرات <code>.env</code>. <strong>ينتقل المفتاح فورًا إلى سلسلة مفاتيح النظام</strong>: لا يُكتب أبدًا في ملف ولا يُعرض على الواجهة.</p>
+
+          <h3 id="adresses">قواعد العنوان والنقل</h3>
+          <ul>
+            <li>لا يُقبل إلا <code>http</code> و<code>https</code>. يُرفض العنوان الذي يتضمن بيانات اعتماد (<code>user@</code>) أو استعلامًا أو جزءًا (fragment).</li>
+            <li><strong>لا يُسمح بـ HTTP إلا نحو شبكة خاصة</strong>: الاسترجاع المحلي (loopback)، <code>10.0.0.0/8</code>، <code>172.16.0.0/12</code>، <code>192.168.0.0/16</code>، <code>100.64.0.0/10</code> (Tailscale وCGNAT)، وصيغها المقابلة في IPv6. يُرفض عنوان IP عام عبر HTTP من البداية.</li>
+            <li><strong>حماية DNS</strong>: بالنسبة إلى اسم عبر HTTP، يحلّ محلّل مخصّص الاسم عند كل اتصال، ويرفض إن كان عنوان واحد منها عامًا، ولا يتصل إلا بالعناوين التي تحقق منها. لا يمكن لاسم يغيّر وجهته بين طلبين أن يسرّب المفتاح.</li>
+            <li>لا يُتّبع أي تحويل (redirect)، ولا يُستخدم أي خادم وسيط. الاتصال في 8 ث على الأكثر، والطلب في 20 ث.</li>
+            <li>المصادقة هي <code>Authorization: Bearer &lt;key&gt;</code>، ولا تُضاف إلا إلى الطلبات التي تحتاج إليها: يُستدعى <code>/health</code> دون مفتاح.</li>
+          </ul>
+
+          <h3 id="test">اختبار الاتصال</h3>
+          <ol class="steps-list">
+            <li><code>GET /health</code> دون مفتاح: هل يستجيب خادم، وهل هو فعلًا Hermes؟</li>
+            <li><code>GET /v1/capabilities</code> مع المفتاح: هل المفتاح مقبول، وهل القدرات متوفرة؟</li>
+            <li><code>GET /v1/models</code>: نموذج الوكيل، للعرض.</li>
+          </ol>
+          <p>لكل خطوة مدّتها ورمز استجابتها، ويظهران في <em>الإعدادات › الوكيل › سجل الاتصال</em>.</p>
+        </section>
+
+        <section id="mission">
+          <h2>دورة المهمة</h2>
+          <p>المهمة هي <em>run</em> في Hermes. ينشئه EWE Pop، ويتابع تدفق أحداثه، ويستعلم عن حالته حين يصمت التدفق.</p>
+          <div class="seq" aria-label="تسلسل المهمة">
+            <div class="seq-row"><span class="who">EWE Pop</span><code>POST /v1/runs</code><span class="what">{ input, session_id } · Idempotency-Key</span></div>
+            <div class="seq-row back"><span class="who">الوكيل</span><code>202</code><span class="what">{ run_id }</span></div>
+            <div class="seq-row"><span class="who">EWE Pop</span><code>GET /v1/runs/{id}/events</code><span class="what">Accept: text/event-stream</span></div>
+            <div class="seq-row back"><span class="who">الوكيل</span><code>tool.started · message.delta · …</code><span class="what">تدفق SSE، ping كل 10 ث</span></div>
+            <div class="seq-row"><span class="who">EWE Pop</span><code>GET /v1/runs/{id}</code><span class="what">بعد 12 ث دون أي حدث</span></div>
+            <div class="seq-row back"><span class="who">الوكيل</span><code>run.completed</code><span class="what">نهاية التدفق</span></div>
+          </div>
+          <ul>
+            <li>جسم الطلب هو <code>{"input": "…", "session_id": "…"}</code>. يمنع الترويسة <code>Idempotency-Key</code> (معرّف <code>run-…</code> فريد) انطلاق المهمة مرتين إن أُعيد إرسال الطلب.</li>
+            <li>عند استئناف التدفق، يرسل EWE Pop الترويسة <code>Last-Event-ID</code>: لا يضيع شيء ولا يتكرر.</li>
+            <li>إن لم يكن لدى الخادم تدفق أحداث (404)، يعود EWE Pop إلى حالة الـ run، ويستعلم عنها كل 2 ث.</li>
+          </ul>
+
+          <h3 id="etats-mission">حالات المهمة</h3>
+          <div class="table">
+            <table>
+              <thead><tr><th>الحالة</th><th>المعنى</th></tr></thead>
+              <tbody>
+                <tr><td><code>idle</code></td><td>لا توجد مهمة.</td></tr>
+                <tr><td><code>sending</code></td><td>أُرسل طلب الإنشاء، ولم يصل ردّ بعد.</td></tr>
+                <tr><td><code>running</code></td><td>الوكيل يعمل.</td></tr>
+                <tr><td><code>waiting</code></td><td>ينتظر موافقة أو إجابة.</td></tr>
+                <tr><td><code>done</code></td><td>اكتملت (<code>completed</code>).</td></tr>
+                <tr><td><code>failed</code></td><td>فشل الوكيل (<code>failed</code>).</td></tr>
+                <tr><td><code>cancelled</code></td><td>أُوقفت أو قُطعت (<code>cancelled</code>، <code>interrupted</code>).</td></tr>
+                <tr><td><code>error</code></td><td>لم يتمكن EWE Pop من إتمامها: الشبكة، المفتاح، ردّ غير مقروء.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 id="resilience">متانة الاتصال</h3>
+          <div class="table">
+            <table>
+              <thead><tr><th>الإعداد</th><th>القيمة</th></tr></thead>
+              <tbody>
+                <tr><td>يُعدّ التدفق ميتًا دون أي بايت خلال</td><td>45 ث</td></tr>
+                <tr><td>يُطلب حال الـ run دون حدث فعلي بعد</td><td>12 ث</td></tr>
+                <tr><td>إعادة الاتصال</td><td>1، 2، 4، 8، 15، ثم 30 ث</td></tr>
+                <tr><td>التخلّي</td><td>بعد 20 فشلًا متتاليًا</td></tr>
+                <tr><td>المهلة الممنوحة للخادم لتأكيد الإيقاف</td><td>10 ث</td></tr>
+                <tr><td>الطول الأقصى لسطر SSE</td><td>4 ميبيبايت</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>أثناء الانقطاع، يُظهر EWE Pop الحالة <code>offline</code> وسطرًا «الوكيل لم يعد يستجيب، محاولة جديدة…». إيقاف مهمة يرسل <code>POST /v1/runs/{id}/stop</code>.</p>
+        </section>
+
+        <section id="evenements">
+          <h2>الأحداث المُستمَع إليها</h2>
+          <p>يرسل تدفق SSE في Hermes أحداثًا مسمّاة. يعرف EWE Pop الأحداث التالية؛ أما الحدث المجهول فيُحفظ في السجل دون أن يعطّل شيئًا.</p>
+          <div class="table">
+            <table>
+              <thead><tr><th>الحدث</th><th>ما يفعله به EWE Pop</th></tr></thead>
+              <tbody>
+                <tr><td><code>message.delta</code>، <code>assistant.delta</code></td><td>يضيف النص إلى الرد، وPop يكتب.</td></tr>
+                <tr><td><code>message.interim</code>، <code>assistant.commentary</code></td><td>نص مرحلي، يُعرض على أنه ما يفعله الوكيل.</td></tr>
+                <tr><td><code>tool.started</code></td><td>خطوة جديدة؛ يختار الدماغ الحركة حسب الأداة.</td></tr>
+                <tr><td><code>tool.completed</code>، <code>tool.failed</code></td><td>يُغلق الخطوة مع مدّتها.</td></tr>
+                <tr><td><code>subagent.start</code>، <code>subagent.complete</code></td><td>Pop يفوّض.</td></tr>
+                <tr><td><code>approval.request</code></td><td>طلب موافقة: انظر <a href="#accords">الموافقات والأسئلة</a>.</td></tr>
+                <tr><td><code>run.steered</code></td><td>أُعيد توجيه المهمة؛ وPop يُظهر ذلك.</td></tr>
+                <tr><td><code>run.completed</code></td><td>اكتملت المهمة، وPop يحتفل.</td></tr>
+                <tr><td><code>run.failed</code></td><td>فشل، وPop يعتذر ويذكر السبب.</td></tr>
+                <tr><td><code>run.cancelled</code>، <code>run.interrupted</code></td><td>أُوقفت المهمة.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>ينتج EWE Pop أيضًا أحداثه الخاصة من أجل الشخصية: <code>run.started</code> و<code>control.pending</code> و<code>control.resolved</code> و<code>link.down</code> و<code>link.up</code> و<code>background</code>.</p>
+        </section>
+
+        <section id="accords">
+          <h2>الموافقات والأسئلة</h2>
+          <p>قبل أي إجراء حسّاس، يعلّق Hermes الـ run وينتظر ردًا. يتعرّف EWE Pop على الصيغتين اللتين يعيدهما Hermes 0.23 في <code>GET /v1/runs/{id}</code>:</p>
+          <ul>
+            <li><strong><code>pending_controls</code></strong> (قائمة أو كائن): يحمل كل طلب <code>prompt_id</code>، ونوعًا (<code>approval</code> أو <code>clarify</code>)، و<code>execution_generation</code> الخاص بالـ run.</li>
+            <li><strong><code>status: "waiting_for_approval"</code></strong> مع كائن <code>approval</code>: قد لا يحمل الطلب حينها أي معرّف. فيمنحه EWE Pop معرّفًا، <code>unnamed:&lt;timestamp&gt;#&lt;turn&gt;</code>، ويميّز كل طلب عن الذي يليه بالدورة: تبدأ دورة جديدة حين يتلقى طلبٌ ردّه ويستأنف الـ run.</li>
+          </ul>
+          <p>حين لا تذكر الحالة ما المطلوب، يأخذ EWE Pop نص الحدث <code>approval.request</code>: الأمر، أو وصفه.</p>
+          <pre><code><span class="c"># منح الموافقة (مرة واحدة) أو الرفض</span>
+<span class="f">POST</span> /v1/runs/{id}/approval
+{ <span class="s">"request_id"</span>: <span class="s">"p-7"</span>, <span class="s">"execution_generation"</span>: 3, <span class="s">"choice"</span>: <span class="s">"once"</span> }   <span class="c"># أو "deny"</span>
+{ <span class="s">"choice"</span>: <span class="s">"once"</span> }   <span class="c"># حين لا يسمّي الخادم أي طلب</span>
+
+<span class="c"># الإجابة عن سؤال</span>
+<span class="f">POST</span> /v1/runs/{id}/clarify
+{ <span class="s">"request_id"</span>: <span class="s">"p-8"</span>, <span class="s">"execution_generation"</span>: 3, <span class="s">"answer"</span>: <span class="s">"مجلد عروض الأسعار"</span> }</code></pre>
+          <p class="callout"><b>لا شيء دون علمك.</b> تنفتح فقاعة Pop من تلقاء نفسها مع الطلب وأزراره. إن كان Pop مخفيًا (ملء الشاشة، ساعات الهدوء، إيقاف مؤقت)، <strong>يُظهر إشعار من النظام</strong> موضوع الطلب مع إخفاء أسراره، وتُعاد فتح الفقاعة عند عودة Pop.</p>
+        </section>
+
+        <section id="conversations">
+          <h2>المحادثات</h2>
+          <ul>
+            <li>المحادثة هي <strong>جلسة Hermes</strong>. يرسل EWE Pop معرّفها في <code>session_id</code>؛ ينشئ واحدًا، <code>ework-&lt;nanoseconds&gt;-&lt;n&gt;-&lt;pid&gt;</code>، ويعتمد المعرّف الذي يعيده الخادم إن سمّى واحدًا. يُنسى المعرّف عند تغيير الوكيل.</li>
+            <li>تأتي قائمة المحادثات من الوكيل: <code>GET /api/sessions?limit=&amp;offset=</code>، في صفحات من 50. لا تظهر فيها جلسات المهام المجدولة أو المخفية أو المؤرشفة. أما المحادثات الواردة من Telegram أو من الطرفية فتُقرأ من EWE Pop.</li>
+            <li>قراءة محادثة: <code>GET /api/sessions/{id}/messages</code>. حذفها: <code>DELETE /api/sessions/{id}</code>، ثم ينساها EWE Pop من جهته.</li>
+          </ul>
+          <h3 id="historique">السجل المحلي</h3>
+          <p>يحتفظ EWE Pop بملخص للمهام في <code>history.json</code>: 100 محادثة على الأكثر، و80 مهمة لكل محادثة، و4000 حرف لكل طلب، و40000 لكل رد، و80 خطوة لكل مهمة. تمرّ الكتابة عبر ملف مؤقت تُعاد تسميته بعد ذلك: التوقف المفاجئ لا يُفسده.</p>
+          <p><strong>الإخفاء قبل الكتابة</strong>، في الطلب والرد وكل خطوة: مفتاح <code>ework://connect</code>، وكلمة مرور <code>ework://files</code>، وكل متغير يكون اسمه أو ينتهي بـ <code>KEY</code> أو <code>APIKEY</code> أو <code>PASSWORD</code> أو <code>PASSWD</code> أو <code>PWD</code> أو <code>SECRET</code> أو <code>TOKEN</code>، وكل «كلمة المرور: …» حتى بصيغة Markdown، والرموز <code>Bearer …</code>. تصبح كل قيمة <code>•••</code>.</p>
+        </section>
+
+        <section id="cerveau">
+          <h2>الدماغ: من الأحداث إلى الحركات</h2>
+          <p>يتلقى الدماغ (<code>src/agent/brain.ts</code>، دون DOM، ومُختبَر) الأحداث ويردّ بحالة رسوم متحركة ومفتاح نص، لا بجملة مكتوبة مسبقًا أبدًا. تُصنَّف الأدوات حسب الاسم؛ تُحذف البادئة <code>mcp__</code> من أدوات MCP، وأول قاعدة مطابقة هي التي تُطبَّق:</p>
+          <div class="table">
+            <table>
+              <thead><tr><th>اسم الأداة</th><th>الحركة</th></tr></thead>
+              <tbody>
+                <tr><td><code>clarify</code></td><td>clarify</td></tr>
+                <tr><td><code>delegate_task</code>، <code>*subagent*</code></td><td>delegate</td></tr>
+                <tr><td><code>*search*</code>، <code>browser_*</code>، <code>computer_use</code>، <code>vision_analyze</code></td><td>search</td></tr>
+                <tr><td><code>read_*</code>، <code>*_read</code>، <code>web_extract</code>، <code>list_*</code>، <code>get_*</code></td><td>read</td></tr>
+                <tr><td><code>write_file</code>، <code>patch</code>، <code>create_*</code>، <code>*upload*</code></td><td>file</td></tr>
+                <tr><td><code>terminal</code>، <code>process_manage</code>، <code>execute_code</code>، <code>run_*</code></td><td>execute</td></tr>
+                <tr><td><code>todo*</code>، <code>memory</code>، <code>kanban_*</code>، <code>*note*</code></td><td>note</td></tr>
+                <tr><td><code>cronjob</code>، <code>*schedule*</code></td><td>wait</td></tr>
+                <tr><td><code>*send*</code>، <code>*mail*</code>، <code>*message*</code>، <code>notify</code></td><td>send</td></tr>
+                <tr><td>أي أداة أخرى</td><td>connect</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>القراءة أو التنفيذ الذي يمسّ بيانات رقمية (<code>.csv</code>، <code>.xlsx</code>، pandas، رسوم بيانية…) يصبح <code>analyse</code>. الأولويات، من الأقوى إلى الأضعف: عدم الاتصال، ردود الفعل العابرة، الطلب المنتظر، النتيجة (اكتمال أو فشل)، ثم العمل الجاري (أداة، كتابة، آخر أداة، تفويض، تفكير)، ثم النشاط في الخلفية. <strong>الفأرة وسطح المكتب يتقدّمان دائمًا على الدماغ</strong>، والدماغ يتقدّم على الحياة الذاتية.</p>
+          <p>يشغّل محرك الرسوم المتحركة أكثر من 70 حالة، كل منها مكتوبة في الزمن: اندفاع، فعل، متابعة، استقرار، مع دخول وحلقة وتنويعات وخروج، على طبقات حيّة (تنفّس، رمش، نظرة تتبع الفأرة).</p>
+        </section>
+
+        <section id="fond">
+          <h2>المهام المجدولة والنشاط في الخلفية</h2>
+          <ul>
+            <li><strong>المهام المجدولة</strong> (إن كانت مفعّلة): كل 60 ث، <code>GET /api/jobs</code>. حين تكون مهمة قد اشتغلت للتو، يقرأ EWE Pop <code>/api/sessions?source=cron&amp;limit=40</code> ثم رسائل الجلسة ليُظهر ما أجابت به. تمرّ الإجراءات على مهمة عبر <code>POST /api/jobs/{id}/{action}</code>.</li>
+            <li><strong>النشاط في الخلفية</strong> (إن كان مفعّلًا): كل 60 ث، يعطي <code>GET /health/detailed</code> عدد الـ runs النشطة التي أطلقتها واجهات أخرى؛ ويُظهره EWE Pop بهدوء.</li>
+          </ul>
+        </section>
+
+        <section id="webhook">
+          <h2>الـ webhook في EWE Pop</h2>
+          <p>يمكن لسكربت لدى الوكيل أن ينبّه EWE Pop متى شاء. يفتح EWE Pop حينها منفذ HTTP صغيرًا على الحاسوب؛ وهو <strong>لا ينفّذ ولا يفتح ولا يمرّر أبدًا</strong> أي شيء مما يتلقاه: بل يعرضه.</p>
+          <pre><code><span class="f">curl</span> -sS -X POST http://&lt;this-computer&gt;:47800/notice \
+  -H <span class="s">"Authorization: Bearer $EWORK_TOKEN"</span> \
+  -H <span class="s">"Content-Type: application/json"</span> \
+  -d <span class="s">'{"title":"نسخ احتياطي","text":"اكتمل خلال 42 ث","level":"info"}'</span></code></pre>
+          <div class="table">
+            <table>
+              <thead><tr><th>البند</th><th>القيمة</th></tr></thead>
+              <tbody>
+                <tr><td>المسار</td><td><code>POST /notice</code> فقط (وإلا 404 أو 405)</td></tr>
+                <tr><td>المنفذ الافتراضي</td><td><code>47800</code></td></tr>
+                <tr><td>الرمز</td><td>32 بايتًا عشوائيًا بالنظام الست عشري، محفوظة في سلسلة المفاتيح، وتُقارَن في زمن ثابت (وإلا 401)</td></tr>
+                <tr><td>الاستماع</td><td><code>127.0.0.1</code>؛ و<code>0.0.0.0</code> إن فُعّل خيار «شبكة خاصة». يُرفض الطرف العام (403).</td></tr>
+                <tr><td>الأحجام</td><td>الترويسات 8 كيبيبايت، الجسم 16 كيبيبايت (413)، <code>Content-Length</code> إلزامي</td></tr>
+                <tr><td>المعدّل</td><td>12 اتصالًا مفتوحًا، 30 رسالة في الدقيقة، 8 ث لكل اتصال</td></tr>
+                <tr><td>الحقول</td><td><code>title</code> (أو <code>subject</code>، <code>name</code>) 120 حرفًا · <code>text</code> (أو <code>message</code>، <code>body</code>، <code>content</code>) 4000 حرف · <code>level</code> (أو <code>status</code>)؛ ويُقبل النص الخام أيضًا</td></tr>
+                <tr><td>الاحتفاظ</td><td>آخر 50 رسالة، في <code>news.json</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>من خادم بعيد، أبسط حلّ هو <strong>Tailscale</strong> على الخادم وعلى الحاسوب: يبدأ عنوان الحاسوب حينها بـ <code>100.</code> ويبقى خاصًا. ينسخ EWE Pop بنفسه الأمر وطلبًا جاهزًا للّصق لدى الوكيل.</p>
+        </section>
+
+        <section id="fichiers">
+          <h2>ملفات الوكيل</h2>
+          <p>لا تخدم واجهة Hermes البرمجية الملفات: يمرّ EWE Pop عبر <strong>لوحة التحكم</strong> في Hermes (<code>hermes dashboard</code>، المنفذ <code>9119</code> افتراضيًا)، المحمية باسم مستخدم وكلمة مرور.</p>
+          <div class="table">
+            <table>
+              <thead><tr><th>الاستدعاء</th><th>الدور</th></tr></thead>
+              <tbody>
+                <tr><td><code>GET /api/health</code>، <code>GET /api/auth/providers</code></td><td>هل تستجيب لوحة التحكم، وأي مزوّد يقبل كلمة مرور؟</td></tr>
+                <tr><td><code>POST /auth/password-login</code></td><td><code>{provider, username, password, next}</code>، يفتح جلسة</td></tr>
+                <tr><td><code>GET /api/auth/me</code></td><td>الحساب المرتبط</td></tr>
+                <tr><td><code>GET /api/files?path=</code></td><td>محتوى مجلد</td></tr>
+                <tr><td><code>GET /api/files/download</code></td><td>قراءة ملف أو تنزيله</td></tr>
+                <tr><td><code>POST /api/files/upload-stream</code></td><td>رفع ملف (multipart)</td></tr>
+                <tr><td><code>POST /api/files/mkdir</code>، <code>DELETE /api/files</code></td><td>إنشاء مجلد، الحذف</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li>لا يُحتفظ إلا بملفات تعريف الارتباط <code>hermes_session*</code>، <strong>في الذاكرة</strong>، وتُرسل موسومة بأنها حسّاسة. تُعاد فتح الجلسة المنتهية مرة واحدة، تلقائيًا.</li>
+            <li><strong>يُتحقق من الاتصال قبل حفظه</strong>: لا تحلّ كلمة مرور خاطئة أبدًا محلّ ربط يعمل، ولا تُستخدم كلمة المرور المحفوظة إلا للعنوان الذي أُعطيت له.</li>
+            <li>الحدود: 200 ميبيبايت لكل تنزيل، و1 ميبيبايت لقراءة نص في النافذة، و100 ميبيبايت لكل رفع. تُرفض المسارات الصاعدة (<code>..</code>).</li>
+            <li><strong>الفتح</strong> مسموح فقط للمستندات والصور والأصوات والفيديوهات الشائعة (pdf، docx، xlsx، md، csv، png، jpg، mp4…). أما الباقي فيُنزَّل. على Windows، يتلقى الملف علامة «وارد من الإنترنت» (<code>Zone.Identifier</code>): فيفتحه Office في وضع الحماية.</li>
+          </ul>
+          <p>يمكن للوكيل أيضًا أن يعطي الوصول في سطر واحد: <code>ework://files?url=…&amp;user=…&amp;password=…</code>. يقرؤه EWE Pop في نهاية المهمة، قبل إخفاء كلمة المرور في السجل، ويقترح «ربط الملفات» بنقرة واحدة.</p>
+        </section>
+
+        <section id="securite">
+          <h2>الأمان والخصوصية</h2>
+          <h3 id="secrets">الأسرار</h3>
+          <p>تذهب كل الأسرار إلى <strong>سلسلة مفاتيح النظام</strong> (مدير بيانات الاعتماد في Windows، وسلسلة المفاتيح Keychain في macOS)، تحت الخدمة <code>works.ewe.ework</code>:</p>
+          <div class="table">
+            <table>
+              <thead><tr><th>الحساب</th><th>المحتوى</th></tr></thead>
+              <tbody>
+                <tr><td><code>agent-api-key</code></td><td>مفتاح الواجهة البرمجية للوكيل</td></tr>
+                <tr><td><code>files-password</code></td><td>كلمة مرور لوحة التحكم</td></tr>
+                <tr><td><code>news-door</code></td><td>رمز الـ webhook</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>في Rust، السرّ نوع لا يُعرض أبدًا: لا في سجل، ولا في رسالة خطأ. يحذف سجل الاتصال (300 سطر من 700 حرف، في الذاكرة فقط) المفتاح، ثم يطبّق الإخفاء نفسه المطبّق على السجل.</p>
+
+          <h3 id="donnees">ما يُكتب على الحاسوب</h3>
+          <p>في مجلد إعدادات التطبيق: <code>settings.json</code> (الإعدادات، المظهر)، <code>history.json</code> (المهام)، <code>progress.json</code> (العدّادات، الشارات)، <code>news.json</code> (رسائل الـ webhook). لا يوجد فيها أي سرّ. <strong>لا حساب، ولا قياس عن بُعد</strong>: لا يتصل EWE Pop إلا بالوكيل المحدّد وبعنوان التحديثات.</p>
+
+          <h3 id="maj">تحديثات موقّعة</h3>
+          <p>عند التشغيل، ثم كل 6 ساعات، يقرأ EWE Pop الملف <code>latest.json</code> لآخر إصدار منشور على GitHub، عبر HTTPS. كل حزمة موقّعة (minisign) ويُتحقق منها مقابل المفتاح العام المدمج في التطبيق قبل تثبيتها. ولا يحدث ذلك أبدًا أثناء تطبيق في وضع ملء الشاشة.</p>
+
+          <h3 id="observation">ما ينظر إليه EWE Pop، وما لا ينظر إليه أبدًا</h3>
+          <ul>
+            <li>البرنامج في المقدّمة، وحضورك (خامل بعد 120 ث)، وما إذا كان صوت يُشغَّل، وما إذا حدث نسخ. <strong>أبدًا محتوى الحافظة</strong>: وحده رقمها التسلسلي يتغيّر.</li>
+            <li>لا تُحفظ أي ضغطة مفتاح؛ والاستماع الاختياري لا يتعرّف إلا على سبعة اختصارات. لا لقطات شاشة.</li>
+            <li>عناوين النوافذ والمقاطع الصوتية فقط إن سمحت بذلك؛ والبرنامج المستثنى لا يُذكر اسمه حتى.</li>
+            <li>قراءة نص نافذة معطّلة في البداية، ولا تتم إلا بطلب منك، برنامجًا ببرنامج، عبر ميزات إمكانية الوصول في النظام. أبدًا مديرو كلمات المرور، أو التصفح الخاص، أو حقل كلمة مرور. 6000 حرف على الأكثر، تُعرض قبل أي إرسال، ولا تُحفظ أبدًا.</li>
+          </ul>
+        </section>
+
+        <section id="bureau">
+          <h2>على سطح المكتب</h2>
+          <ul>
+            <li><strong>حواف النوافذ</strong>: مرتين في الثانية، ترصد النواة الحافة العليا للنوافذ الظاهرة على شاشة Pop، دون الأجزاء التي تخفيها النوافذ الأمامية. يمشي Pop عليها ويقفز ويجلس.</li>
+            <li><strong>نقرات عابرة</strong>: تتجاهل النافذة الفأرة إلا فوق Pop. يُقرأ موضع المؤشر كل 33 ملّي ثانية؛ والمنطقة التي تلتقط النقرات تتبع الشخصية.</li>
+            <li><strong>التكتّم</strong>: في وضع ملء الشاشة (حالة إشعارات النظام، إضافة إلى نافذة تغطي الشاشة)، أو في ساعات الهدوء، أو حين يعمل برنامج مختار، يختفي Pop أو ينتقل إلى الشاشة الأخرى، ويغادر المقدّمة.</li>
+            <li><strong>عدة شاشات</strong>: تُحفظ الشاشة المختارة باسمها، وإلا فالشاشة الرئيسية؛ والمشهد هو منطقة عملها، دون شريط المهام.</li>
+          </ul>
+        </section>
+
+        <section id="pile">
+          <h2>البنية التقنية</h2>
+          <div class="table">
+            <table>
+              <thead><tr><th>الطبقة</th><th>الاختيار</th></tr></thead>
+              <tbody>
+                <tr><td>التطبيق</td><td>Tauri 2، Rust إصدار 2024؛ ملف بناء النشر مع LTO، <code>opt-level = "s"</code>، والرموز محذوفة</td></tr>
+                <tr><td>الشبكة</td><td>reqwest 0.13 (TLS النظام)، tokio، محلّل DNS محميّ</td></tr>
+                <tr><td>الأسرار</td><td>keyring 3، أصلي على Windows وApple</td></tr>
+                <tr><td>الواجهة</td><td>Svelte 5، TypeScript 6، Vite 8</td></tr>
+                <tr><td>الرسوم المتحركة</td><td>محرك خاص بـ SVG: وضعيات تُحسب إطارًا بإطار، طبقات حيّة، أغراض ومؤثرات</td></tr>
+                <tr><td>إضافات Tauri</td><td>updater، single-instance، opener، dialog، autostart، global-shortcut، notification</td></tr>
+                <tr><td>الأنظمة</td><td>Windows 10 و11 (64 بت، تثبيت لكل مستخدم)، macOS 11 وما بعده (عام universal، تجريبي)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="acp">
+          <h2>وكلاء البرمجة: Claude Code، Codex، Gemini…</h2>
+          <p>بدلًا من خادم Hermes، يمكن أن يكون وكيل EWE Pop وكيلَ برمجة يشغّله على الحاسوب، عبر <a href="https://agentclientprotocol.com" rel="noopener">Agent Client Protocol</a> (ACP): JSON-RPC 2.0، رسالة في كل سطر، على المدخل والمخرج القياسيين للوكيل.</p>
+          <div class="table">
+            <table>
+              <thead><tr><th>الوكيل</th><th>الأمر المُشغَّل</th></tr></thead>
+              <tbody>
+                <tr><td>Claude Code</td><td><code>npx -y @agentclientprotocol/claude-agent-acp</code></td></tr>
+                <tr><td>Codex</td><td><code>npx -y @agentclientprotocol/codex-acp</code></td></tr>
+                <tr><td>Gemini CLI</td><td><code>npx -y @google/gemini-cli --acp</code></td></tr>
+                <tr><td>Antigravity</td><td><code>agy acp</code> (Antigravity CLI؛ يُعثر عليه أيضًا في <code>%LOCALAPPDATA%\agy\bin</code> أو <code>~/.local/bin</code>)، تسجيل الدخول: <code>agy acp --login</code></td></tr>
+                <tr><td>GitHub Copilot</td><td><code>npx -y @github/copilot --acp</code></td></tr>
+                <tr><td>OpenCode، Qwen Code، Goose، Cursor Agent</td><td><code>opencode acp</code>، <code>npx -y @qwen-code/qwen-code --acp</code>، <code>goose acp</code>، <code>cursor-agent acp</code></td></tr>
+                <tr><td>وكيل آخر</td><td>أي أمر يتحدث بـ ACP</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>التشغيل</strong>: عبر صدفة النظام (shell)، في مجلد العمل المختار (cmd.exe مخفي على Windows، وصدفة تسجيل الدخول على macOS لاسترجاع PATH الخاص بك). تتطلب وكلاء <code>npx</code> وجود Node.js وتُنزَّل عند أول تشغيل. عند إغلاق EWE Pop أو تغيير الوكيل، تُوقف شجرة العمليات بأكملها.</li>
+            <li><strong>التبادل</strong>: <code>initialize</code> (البروتوكول 1)، <code>session/new</code> لكل محادثة، <code>session/prompt</code> لكل مهمة، <code>session/cancel</code> للإيقاف. تتحول رسائل <code>session/update</code> إلى حركات: <code>tool_call</code> حسب النوع (<code>read</code>، <code>edit</code>، <code>search</code>، <code>execute</code>، <code>fetch</code>…)، و<code>agent_message_chunk</code> للرد، و<code>plan</code> لقائمة مهام الوكيل.</li>
+            <li><strong>الموافقات</strong>: يُعرض <code>session/request_permission</code> في الفقاعة مع «السماح» و«السماح دائمًا» (إن اقترح الوكيل <code>allow_always</code>) و«الرفض».</li>
+            <li><strong>لا وصول مُعلَن</strong>: <code>fs</code> و<code>terminal</code> بقيمة <code>false</code>. يعمل الوكيل بأدواته الخاصة؛ ولا يقرأ EWE Pop ولا يكتب أي ملف نيابة عنه.</li>
+            <li><strong>تسجيل الدخول</strong>: هو تسجيل دخول الوكيل نفسه، يتم مرة واحدة في طرفية (<code>claude</code>، <code>codex login</code>…). لا يحتفظ EWE Pop بأي مفتاح له؛ والخطأ <code>-32000</code> يعرض الأمر الواجب تشغيله.</li>
+          </ul>
+        </section>
+
+        <section id="editeurs">
+          <h2>متابعة وكلائك في المحرر</h2>
+          <p>يمكن لـ Claude Code (الطرفية وVS Code) وCodex وAntigravity وGemini CLI وCursor تنبيه EWE Pop عند كل خطوة، دون أن يشغّلها EWE Pop: <em>الإعدادات › المحررات › تثبيت المرحّل</em>.</p>
+          <ul>
+            <li><strong>أين</strong>: <code>~/.claude/settings.json</code>، <code>~/.codex/hooks.json</code>، <code>~/.gemini/config/hooks.json</code> (Antigravity)، <code>~/.gemini/settings.json</code> (Gemini CLI)، <code>~/.cursor/hooks.json</code> (Cursor). يحتفظ EWE Pop أولًا بنسخة <code>.ework-backup</code>، ويضيف مدخلاته، ويزيلها بدقة عند الطلب: تُعرف بعنوانها <code>/ework-hook/</code>.</li>
+            <li><strong>المرحّل</strong>: هو EWE Pop نفسه، يشغّله الوكيل بالأمر <code>ework --relay &lt;agent&gt; &lt;event&gt; &lt;port&gt;</code>. يقرأ ما يمرّره الوكيل إلى الـ hook على مدخله، وينقله إلى <code>http://127.0.0.1:47801/ework-hook/&lt;agent&gt;/&lt;event&gt;</code> مع رمز من 32 بايتًا يُقرأ من سلسلة المفاتيح (ولا يُكتب أبدًا في إعدادات الوكيل)، ويعرض الرد ويخرج دائمًا بالرمز 0. إن كان EWE Pop مغلقًا، يواصل الوكيل عمله بشكل عادي: يتلقى Antigravity القيمة <code>{"decision":"allow"}</code>، التي تعيد إليه زمام الأمور.</li>
+            <li><strong>Antigravity</strong>: مجموعة باسم <code>ework</code> في <code>~/.gemini/config/hooks.json</code> (<code>SessionStart</code>، <code>PreInvocation</code>، <code>PreToolUse</code>، <code>PostToolUse</code>، <code>Stop</code>). ليس لدى Antigravity حدث لطلب الموافقة: يتابع EWE Pop دون أن يجيب نيابة عنك. تعمل مرحّلاته في Antigravity CLI؛ أما المحرر والتطبيق فلا يشغّلانها دائمًا بعد.</li>
+            <li><strong>Cursor</strong>: <code>~/.cursor/hooks.json</code> (<code>version: 1</code>)، للمتابعة فقط: لا يجيب EWE Pop عن طلبات الموافقة الخاصة به. لا يُحفظ أبدًا البريد الإلكتروني الذي يرسله Cursor مع كل ترحيل.</li>
+            <li><strong>الأحداث</strong>: بداية الجلسة، الطلب، <code>PreToolUse</code>، <code>PostToolUse</code>، الإخفاقات، الإشعارات، النهاية؛ وبالنسبة إلى Claude Code وCodex، أيضًا التفويض إلى وكيل فرعي ونهايته، وضغط السياق. يعرض تبويب النشاط «مباشرة في محرراتك»: المشروع، والإجراء الجاري موصوفًا بالكلمات («يشغّل cargo test»، «يعدّل main.rs»)، والإخفاقات، والمدة. خبر واحد لكل جلسة، يُحدَّث عند كل دورة.</li>
+            <li><strong>تفاصيل المهمة</strong>: يعطي «عرض التفاصيل» على كل جلسة مباشرة الملفات المعدّلة (20 على الأكثر) والأوامر المُشغَّلة مع نتيجتها (10 على الأكثر)، ويُعاد تصفيرها مع كل طلب جديد.</li>
+            <li><strong>الموافقات</strong>: ينتظر <code>PermissionRequest</code> في Claude Code وCodex ردّك في الفقاعة (حتى 110 ث) ويعود بالصيغة التي ينتظرانها؛ ودون ردّ، يسألك المحرر كالمعتاد. يطلب Codex تأكيد المرحّل مرة واحدة بالأمر <code>/hooks</code>.</li>
+            <li><strong>أسئلة Claude Code</strong>: حين تمرّ طلبات الموافقة عبر EWE Pop، يُجاب عن السؤال (<code>AskUserQuestion</code>) بنقرة في «بانتظار المعالجة»؛ ودون ردّ خلال 110 ث، أو مع «الرد في Claude Code»، يطرحه Claude بنفسه.</li>
+            <li><strong>تعليمة للمتابعة</strong>: واحدة لكل جلسة، تُكتب في النشاط. حين يتوقف الوكيل، يتلقاها ويواصل بها (Claude Code وCodex: <code>decision: block</code>؛ Gemini CLI: <code>decision: deny</code>؛ Cursor: <code>followup_message</code>). مرة واحدة فقط، ولا تُرسل أبدًا حين يكون الوكيل قد انطلق أصلًا من تعليمة (<code>stop_hook_active</code>)، ولا يُرسل شيء قبل ذلك. لا يسمح Antigravity بذلك.</li>
+            <li><strong>السجل</strong>: تبقى المهام المكتملة على الحاسوب (<code>watch-history.json</code>، 300 على الأكثر): الوكيل، المشروع، الطلب، المدة، الملفات، الأوامر، الإخفاقات، ولا تُحفظ أبدًا مخرجات الأدوات. قسم «ما أُنجز في محرراتك» في النشاط، مع «مسح السجل».</li>
+            <li><strong>نهاية المهمة</strong>: بعد 30 ث، حصيلة («3 ملفات معدّلة · أمر واحد · 2 د»)، وإشعار من النظام إن كان Pop مخفيًا.</li>
+          </ul>
+        </section>
+
+        <section id="signaler">
+          <h2>الإبلاغ عن مشكلة</h2>
+          <p>في EWE Pop، يُعِدّ <em>الإعدادات › الإبلاغ عن مشكلة</em> (أو «الإبلاغ عن مشكلة…» في قائمة الأيقونة قرب الساعة) التقرير:</p>
+          <ul>
+            <li>عنوان، وما حدث، وكيفية إعادة إنتاجه، وحتى ست لقطات شاشة (PNG أو JPG أو WebP أو GIF، 12 ميغابايت لكل منها)، تُلصق بـ Ctrl+V أو تُختار؛</li>
+            <li>عند الطلب، سجل الاتصال، دون المفتاح ولا كلمات المرور؛</li>
+            <li>إصدار EWE Pop والنظام، يُضافان تلقائيًا.</li>
+          </ul>
+          <p><strong>لا يرسل EWE Pop أي شيء بنفسه.</strong> يكتب <code>rapport.txt</code> ولقطات الشاشة والسجل في مجلد على الحاسوب، ويفتح برنامج البريد مع رسالة جاهزة إلى <code>contact@ewe.works</code>، ويعرض المجلد لإرفاق الملفات. تُخفى الأسرار في التقرير كما في السجل.</p>
+          <p>يتبع الموضوع دائمًا الصيغة نفسها، ليتمكن الفريق من فرز التقارير على حدة:</p>
+          <pre><code><span class="u">[EWORK-BUG]</span> v0.1.6 · Windows 11 · <span class="s">الفقاعة لم تعد تنفتح</span></code></pre>
+          <p>إن لم يكن EWE Pop في متناولك، اكتب إلى <a href="mailto:contact@ewe.works?subject=%5BEWORK-BUG%5D%20v%3F%20%C2%B7%20%D8%A7%D9%84%D9%86%D8%B8%D8%A7%D9%85%20%C2%B7%20&amp;body=%D9%85%D8%A7%20%D8%A7%D9%84%D8%B0%D9%8A%20%D8%AD%D8%AF%D8%AB%3A%0A%0A%D9%83%D9%8A%D9%81%D9%8A%D8%A9%20%D8%A5%D8%B9%D8%A7%D8%AF%D8%A9%20%D8%A5%D9%86%D8%AA%D8%A7%D8%AC%20%D8%A7%D9%84%D9%85%D8%B4%D9%83%D9%84%D8%A9%3A%0A%0A%28%D8%A3%D8%B1%D9%81%D9%82%20%D9%84%D9%82%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D8%A7%D8%B4%D8%A9.%20%D9%85%D9%86%20EWE%20Pop%D8%8C%20%D9%8A%D9%8F%D8%B9%D9%90%D8%AF%D9%91%20%D9%84%D9%83%20%C2%AB%D8%A7%D9%84%D8%A5%D8%B9%D8%AF%D8%A7%D8%AF%D8%A7%D8%AA%20%E2%80%BA%20%D8%A7%D9%84%D8%A5%D8%A8%D9%84%D8%A7%D8%BA%20%D8%B9%D9%86%20%D9%85%D8%B4%D9%83%D9%84%D8%A9%C2%BB%20%D9%87%D8%B0%D8%A7%20%D8%A7%D9%84%D8%A8%D8%B1%D9%8A%D8%AF.%29%0A">contact@ewe.works</a> مع بداية الموضوع نفسها.</p>
+        </section>
+
+        <section id="reference">
+          <h2>مرجع الاستدعاءات</h2>
+          <p>كل الاستدعاءات التي يوجّهها EWE Pop إلى الوكيل، ولا شيء غيرها.</p>
+          <div class="table">
+            <table>
+              <thead><tr><th>الطريقة</th><th>المسار</th><th>الاستخدام</th></tr></thead>
+              <tbody>
+                <tr><td>GET</td><td><code>/health</code></td><td>فحص، دون مفتاح</td></tr>
+                <tr><td>GET</td><td><code>/health/detailed</code></td><td>الـ runs النشطة في الخلفية</td></tr>
+                <tr><td>GET</td><td><code>/v1/capabilities</code></td><td>المفتاح والقدرات</td></tr>
+                <tr><td>GET</td><td><code>/v1/models</code></td><td>النموذج</td></tr>
+                <tr><td>POST</td><td><code>/v1/runs</code></td><td>إطلاق مهمة</td></tr>
+                <tr><td>GET</td><td><code>/v1/runs/{id}</code></td><td>حالة الـ run</td></tr>
+                <tr><td>GET</td><td><code>/v1/runs/{id}/events</code></td><td>تدفق SSE</td></tr>
+                <tr><td>POST</td><td><code>/v1/runs/{id}/stop</code></td><td>الإيقاف</td></tr>
+                <tr><td>POST</td><td><code>/v1/runs/{id}/approval</code></td><td>الموافقة أو الرفض</td></tr>
+                <tr><td>POST</td><td><code>/v1/runs/{id}/clarify</code></td><td>الإجابة عن سؤال</td></tr>
+                <tr><td>GET</td><td><code>/api/sessions</code></td><td>المحادثات</td></tr>
+                <tr><td>GET</td><td><code>/api/sessions/{id}/messages</code></td><td>قراءة محادثة</td></tr>
+                <tr><td>DELETE</td><td><code>/api/sessions/{id}</code></td><td>حذف محادثة</td></tr>
+                <tr><td>GET</td><td><code>/api/jobs</code></td><td>المهام المجدولة</td></tr>
+                <tr><td>POST</td><td><code>/api/jobs/{id}/{action}</code></td><td>إجراء على مهمة</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <aside class="doc-ewe">
+          <p class="kicker">لا تبرمج شيئًا بنفسك</p>
+          <h2><strong>EWE Works</strong> تصمّم وكيلك، وتبرمجه، وتربطه بـ EWE Pop.</h2>
+          <p>من الوكيل إلى أدواته وصلاحيات وصوله إلى برامجك: نتكفّل بكل شيء.</p>
+          <a class="btn btn-main btn-lg" href="https://ewe.works" rel="noopener"><span><b>اكتشف EWE Works</b><small>ewe.works</small></span></a>
+        </aside>
+      </main>
+    </div>
+
+    <footer class="foot">
+      <div class="foot-brand">
+        <svg viewBox="0 0 240 194" aria-hidden="true"><path fill="currentColor" d="M148.3 19.7 121 58.7a1 1 0 0 1-1.7 0L90 20.8a8.4 8.4 0 0 0-12.8-.8L18.5 80.6a9 9 0 0 0 0 12.5l70.4 72.6a43.4 43.4 0 0 0 62.3 0l70.3-72.6a9 9 0 0 0 0-12.5l-60-62a8.4 8.4 0 0 0-13.2 1.1Z" /></svg>
+        <p><b>EWE Pop</b> · مشروع من <a href="https://ewe.works" rel="noopener">EWE Works</a><br />من تطوير eSpri Studio. جميع الحقوق محفوظة.</p>
+      </div>
+      <nav aria-label="روابط">
+        <a href="./">التقديم</a>
+        <a href="./animations.html">الرسوم المتحركة</a>
+        <a href="https://github.com/maximelebatardsartre/ework">GitHub</a>
+        <a href="https://github.com/maximelebatardsartre/ework/blob/main/LICENCE-UTILISATION.md">رخصة الاستخدام</a>
+        <a href="https://github.com/maximelebatardsartre/ework/blob/main/CONFIDENTIALITE.md">الخصوصية</a>
+        <a href="https://github.com/maximelebatardsartre/ework/blob/main/SECURITY.md">الأمان</a>
+        <a href="mailto:contact@ewe.works?subject=%5BEWORK-BUG%5D%20v%3F%20%C2%B7%20%D8%A7%D9%84%D9%86%D8%B8%D8%A7%D9%85%20%C2%B7%20&amp;body=%D9%85%D8%A7%20%D8%A7%D9%84%D8%B0%D9%8A%20%D8%AD%D8%AF%D8%AB%3A%0A%0A%D9%83%D9%8A%D9%81%D9%8A%D8%A9%20%D8%A5%D8%B9%D8%A7%D8%AF%D8%A9%20%D8%A5%D9%86%D8%AA%D8%A7%D8%AC%20%D8%A7%D9%84%D9%85%D8%B4%D9%83%D9%84%D8%A9%3A%0A%0A%28%D8%A3%D8%B1%D9%81%D9%82%20%D9%84%D9%82%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D8%A7%D8%B4%D8%A9.%20%D9%85%D9%86%20EWE%20Pop%D8%8C%20%D9%8A%D9%8F%D8%B9%D9%90%D8%AF%D9%91%20%D9%84%D9%83%20%C2%AB%D8%A7%D9%84%D8%A5%D8%B9%D8%AF%D8%A7%D8%AF%D8%A7%D8%AA%20%E2%80%BA%20%D8%A7%D9%84%D8%A5%D8%A8%D9%84%D8%A7%D8%BA%20%D8%B9%D9%86%20%D9%85%D8%B4%D9%83%D9%84%D8%A9%C2%BB%20%D9%87%D8%B0%D8%A7%20%D8%A7%D9%84%D8%A8%D8%B1%D9%8A%D8%AF.%29%0A">الإبلاغ عن خلل</a>
+      </nav>
+    </footer>
+  </body>
+</html>

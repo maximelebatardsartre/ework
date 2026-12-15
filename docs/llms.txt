@@ -1,6 +1,6 @@
-# Ework
+# EWE Pop
 
-> Ework est un compagnon de bureau gratuit pour Windows 10 et 11 et macOS 11+ (bêta). Un personnage animé vit au bord des fenêtres et montre en temps réel ce que fait un agent d'intelligence artificielle : outils utilisés, rédaction, demandes d'accord. Il se relie à l'API d'un agent Hermes (Nous Research). Sans compte, sans télémétrie ; les secrets vont dans le trousseau du système. Logiciel propriétaire d'eSpri Studio, distribué gratuitement par EWE Works.
+> EWE Pop (anciennement Ework) est un compagnon de bureau gratuit pour Windows 10 et 11 et macOS 11+ (bêta). Un personnage animé, Pop, vit au bord des fenêtres et montre en temps réel ce que fait un agent d'intelligence artificielle : outils utilisés, rédaction, demandes d'accord. Il se relie à l'API d'un agent Hermes (Nous Research). Sans compte, sans télémétrie ; les secrets vont dans le trousseau du système. Logiciel propriétaire d'eSpri Studio, distribué gratuitement par EWE Works.
 
 Faits clés :
 
@@ -9,14 +9,22 @@ Faits clés :
 - Technique : Tauri 2, Rust, Svelte 5. Le réseau, les secrets et les fichiers ne passent que par le cœur Rust.
 - Connexion : une ligne `ework://connect?url=…&key=…` donnée par l'agent ; HTTP n'est permis que vers un réseau privé.
 - API utilisée : `POST /v1/runs`, flux SSE `GET /v1/runs/{id}/events`, `POST /v1/runs/{id}/approval`, `/api/sessions`, `/api/jobs`.
-- Confidentialité : aucun compte, aucune télémétrie ; Ework ne contacte que l'agent indiqué et l'adresse des mises à jour (signées).
-- Agents sur mesure : EWE Works (https://ewe.works) conçoit et programme des agents reliés aux outils de l'entreprise, livrés avec Ework.
+- Confidentialité : aucun compte, aucune télémétrie ; EWE Pop ne contacte que l'agent indiqué et l'adresse des mises à jour (signées).
+- Agents de code : EWE Pop peut lancer un agent de code par ACP (Claude Code, Codex, Gemini CLI, Antigravity, GitHub Copilot…), et suit Claude Code, Codex, Antigravity, Gemini CLI et Cursor dans les éditeurs par leurs hooks.
+- Version 0.2.5 (26 novembre 2026) : page Activité à part de la conversation (demandes en attente, agents des éditeurs, nouvelles, tâches terminées) ; questions de Claude Code répondues d'un clic ; consigne pour la suite reçue par l'agent de l'éditeur quand il s'arrête (sauf Antigravity) ; détail des fichiers modifiés et des commandes lancées ; fenêtre « Quoi de neuf » après chaque mise à jour ; votre semaine dans Progression ; deux nouveaux gestes et des accessoires de saison.
+- Version 0.2.6 (27 novembre 2026) : conversation directe avec un modèle par sa clé API (Claude, ChatGPT, Gemini, Mistral, OpenRouter, Ollama, LM Studio), changement de modèle dans la conversation.
+- Version 0.2.7 (30 novembre 2026) : interface en français, en anglais et en arabe (de droite à gauche, pour l'Algérie) ; aide pour relier un agent de code qui ne se connecte pas (recherche sur l'ordinateur, choix du programme, page d'installation, connexion dans un terminal) ; jours du week-end au choix ; énergie de Pop liée au travail de l'agent.
+- Langues : l'application et ce site existent en français, en anglais (https://maximelebatardsartre.github.io/ework/en/) et en arabe (https://maximelebatardsartre.github.io/ework/ar/).
+- Agents sur mesure : EWE Works (https://ewe.works) conçoit et programme des agents reliés aux outils de l'entreprise, livrés avec EWE Pop.
 
 ## Pages
 
-- [Présentation](https://maximelebatardsartre.github.io/ework/) : ce que fait Ework, ses animations, son apparence, la confidentialité, les questions fréquentes, les téléchargements.
+- [Présentation](https://maximelebatardsartre.github.io/ework/) : ce que fait EWE Pop, ses animations, son apparence, la confidentialité, les questions fréquentes, les téléchargements.
 - [Documentation technique](https://maximelebatardsartre.github.io/ework/docs.html) : architecture, connexion à l'API Hermes, cycle d'une mission, événements, accords, conversations, webhook, fichiers, sécurité, référence des appels.
-- [Les animations](https://maximelebatardsartre.github.io/ework/animations.html) : les 84 animations d'Ework, ce que chacune montre et ce qui la déclenche (routines de la journée, mission de l'agent, outil utilisé, commande d'un agent de code, souris, clavier).
+- [Les animations](https://maximelebatardsartre.github.io/ework/animations.html) : les 84 animations de Pop, ce que chacune montre et ce qui la déclenche (routines de la journée, mission de l'agent, outil utilisé, commande d'un agent de code, souris, clavier).
+
+- English: [Overview](https://maximelebatardsartre.github.io/ework/en/), [Documentation](https://maximelebatardsartre.github.io/ework/en/docs.html), [Animations](https://maximelebatardsartre.github.io/ework/en/animations.html).
+- العربية: [تقديم](https://maximelebatardsartre.github.io/ework/ar/)، [التوثيق](https://maximelebatardsartre.github.io/ework/ar/docs.html)، [الرسوم المتحركة](https://maximelebatardsartre.github.io/ework/ar/animations.html).
 
 ## Téléchargement
 
@@ -25,7 +33,7 @@ Faits clés :
 
 ## Signaler un problème
 
-- Dans Ework : Réglages › Signaler un problème (mail préparé avec captures d'écran, envoyé depuis la messagerie de la personne).
+- Dans EWE Pop : Réglages › Signaler un problème (mail préparé avec captures d'écran, envoyé depuis la messagerie de la personne).
 - Par mail : contact@ewe.works, objet commençant par `[EWORK-BUG] v<version> · <système> ·`.
 
 ## Optional

@@ -3,25 +3,31 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Ework — le compagnon de bureau de votre agent IA (Windows, macOS)</title>
-    <meta name="description" content="Ework est un compagnon de bureau gratuit pour Windows et macOS. Il marche sur le bord de vos fenêtres et montre en temps réel ce que fait votre agent IA : recherches, rédaction, demandes d'accord. Un projet EWE Works." />
+    <title>EWE Pop — le compagnon de bureau de votre agent IA (Windows, macOS)</title>
+    <meta name="description" content="EWE Pop est un compagnon de bureau gratuit pour Windows et macOS. Il montre en temps réel ce que fait votre agent IA, et suit Claude Code, Codex, Gemini CLI, Cursor et Antigravity dans vos éditeurs. Sans compte ni télémétrie." />
     <link rel="canonical" href="https://maximelebatardsartre.github.io/ework/" />
+    <link rel="alternate" hreflang="fr" href="https://maximelebatardsartre.github.io/ework/" />
+    <link rel="alternate" hreflang="en" href="https://maximelebatardsartre.github.io/ework/en/" />
+    <link rel="alternate" hreflang="ar" href="https://maximelebatardsartre.github.io/ework/ar/" />
+    <link rel="alternate" hreflang="x-default" href="https://maximelebatardsartre.github.io/ework/" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#131d22" />
     <meta name="color-scheme" content="dark" />
     <meta name="author" content="eSpri Studio" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
-    <meta property="og:site_name" content="Ework" />
-    <meta property="og:title" content="Ework — le compagnon de bureau de votre agent IA" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="ar_DZ" />
+    <meta property="og:site_name" content="EWE Pop" />
+    <meta property="og:title" content="EWE Pop — le compagnon de bureau de votre agent IA" />
     <meta property="og:description" content="Gratuit pour Windows et macOS. Il montre en temps réel ce que fait votre agent IA, sans compte ni télémétrie." />
     <meta property="og:url" content="https://maximelebatardsartre.github.io/ework/" />
     <meta property="og:image" content="https://maximelebatardsartre.github.io/ework/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Ework, le compagnon de bureau de votre agent IA" />
+    <meta property="og:image:alt" content="EWE Pop, le compagnon de bureau de votre agent IA" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="./assets/favicon-C1S6E5RX.svg" type="image/svg+xml" />
+    <link rel="icon" href="./assets/favicon-DaZ834CY.svg" type="image/svg+xml" />
     <link rel="preload" href="./fonts/grotesk.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="./fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="sitemap" type="application/xml" href="./sitemap.xml" />
@@ -32,12 +38,29 @@
           {
             "@type": "SoftwareApplication",
             "@id": "https://maximelebatardsartre.github.io/ework/#app",
-            "name": "Ework",
-            "description": "Compagnon de bureau animé qui montre en temps réel ce que fait un agent d'intelligence artificielle : outils utilisés, rédaction, demandes d'accord. Il se relie à l'API de votre agent.",
+            "name": "EWE Pop",
+            "description": "Compagnon de bureau animé qui montre en temps réel ce que fait un agent d'intelligence artificielle : outils utilisés, rédaction, demandes d'accord. Il se relie à l'API de votre agent et suit les agents de code dans vos éditeurs.",
+            "featureList": [
+              "Un personnage animé qui montre en temps réel ce que fait votre agent IA : outil utilisé, rédaction, demande d'accord",
+              "Demandes d'accord de l'agent approuvées ou refusées d'un clic",
+              "Suivi de Claude Code, Codex, Antigravity, Gemini CLI et Cursor dans vos éditeurs",
+              "Questions de Claude Code répondues depuis EWE Pop, d'un clic",
+              "Une consigne pour la suite, reçue par l'agent de l'éditeur quand il s'arrête",
+              "Détail d'une tâche dans l'éditeur : fichiers modifiés, commandes lancées et leur résultat",
+              "Page Activité, à part de la conversation : demandes en attente, agents des éditeurs, nouvelles, tâches terminées",
+              "Quoi de neuf : ce qui a changé, après chaque mise à jour",
+              "Interface en français, en anglais et en arabe (de droite à gauche)",
+              "Un agent de code qui ne se connecte pas : EWE Pop le retrouve sur l'ordinateur et vérifie qu'il répond",
+              "Votre semaine dans Progression, résumée chaque lundi",
+              "84 animations, apparence personnalisable et accessoires de saison",
+              "Aucun compte, aucune télémétrie, clé de l'agent dans le trousseau du système",
+              "Mises à jour signées"
+            ],
+            "releaseNotes": "https://github.com/maximelebatardsartre/ework/releases",
             "applicationCategory": "DesktopEnhancementApplication",
             "applicationSubCategory": "Assistant d'agent IA",
             "operatingSystem": "Windows 10, Windows 11, macOS 11 ou plus récent",
-            "softwareVersion": "0.2.2",
+            "softwareVersion": "0.2.8",
             "inLanguage": "fr",
             "isAccessibleForFree": true,
             "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
@@ -58,36 +81,45 @@
           {
             "@type": "FAQPage",
             "mainEntity": [
-              { "@type": "Question", "name": "Qu'est-ce qu'Ework ?", "acceptedAnswer": { "@type": "Answer", "text": "Un compagnon de bureau gratuit pour Windows et macOS. Il vit au bord de vos fenêtres et montre ce que fait votre agent IA pendant qu'il travaille : il cherche, rédige, lit, range, vous demande votre accord." } },
-              { "@type": "Question", "name": "Ework est-il gratuit ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui : gratuit, sans compte et sans publicité. Il reste un logiciel propriétaire d'eSpri Studio, distribué par EWE Works." } },
-              { "@type": "Question", "name": "Avec quel agent fonctionne-t-il ?", "acceptedAnswer": { "@type": "Answer", "text": "Il se relie à l'API d'un agent compatible, sur votre ordinateur, votre réseau ou un serveur. L'agent peut se régler lui-même et vous donner une seule ligne à coller." } },
-              { "@type": "Question", "name": "Mes données quittent-elles mon ordinateur ?", "acceptedAnswer": { "@type": "Answer", "text": "Non. Ework n'a ni compte ni télémétrie. Il ne contacte que votre agent et l'adresse des mises à jour, et range la clé de l'agent dans le trousseau du système." } },
+              { "@type": "Question", "name": "Qu'est-ce qu'EWE Pop ?", "acceptedAnswer": { "@type": "Answer", "text": "Un compagnon de bureau gratuit pour Windows et macOS. Il vit au bord de vos fenêtres et montre ce que fait votre agent IA pendant qu'il travaille : il cherche, rédige, lit, range, vous demande votre accord." } },
+              { "@type": "Question", "name": "EWE Pop est-il gratuit ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui : gratuit, sans compte et sans publicité. Il reste un logiciel propriétaire d'eSpri Studio, distribué par EWE Works." } },
+              { "@type": "Question", "name": "Avec quel agent fonctionne-t-il ?", "acceptedAnswer": { "@type": "Answer", "text": "Il se relie à l'API d'un agent compatible, sur votre ordinateur, votre réseau ou un serveur. L'agent peut se régler lui-même et vous donner une seule ligne à coller. EWE Pop peut aussi lancer lui-même un agent de code, comme Claude Code, Codex ou Gemini CLI. Depuis la version 0.2.6, il parle aussi directement à un modèle avec votre propre clé API (Claude, ChatGPT, Gemini, Mistral, OpenRouter) ou à un modèle sur votre ordinateur (Ollama, LM Studio), et vous changez de modèle dans la conversation." } },
+              { "@type": "Question", "name": "Suit-il Claude Code, Codex ou Cursor dans mes éditeurs ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. Depuis la version 0.2.5, EWE Pop suit Claude Code, Codex, Antigravity, Gemini CLI et Cursor là où ils travaillent déjà. Vous voyez les fichiers modifiés et les commandes lancées, vous répondez aux questions de Claude Code d'un clic, et vous pouvez laisser une consigne que l'agent reçoit quand il s'arrête. Cursor et Antigravity sont suivis sans réponse aux demandes d'accord, et Antigravity ne reçoit pas de consigne." } },
+              { "@type": "Question", "name": "En quelles langues existe EWE Pop ?", "acceptedAnswer": { "@type": "Answer", "text": "En français, en anglais et en arabe. Depuis la version 0.2.7, l'application suit la langue de votre ordinateur, ou celle choisie dans Réglages › Système ; en arabe, toute la fenêtre se lit de droite à gauche. Votre agent reçoit aussi la consigne de vous répondre dans cette langue." } },
+              { "@type": "Question", "name": "Mon agent de code ne se connecte pas. Que faire ?", "acceptedAnswer": { "@type": "Answer", "text": "Ouvrez sa fiche dans Réglages › Agents et testez-le. S'il ne répond pas, EWE Pop le cherche sur tout l'ordinateur et vérifie que chaque programme trouvé répond ; vous pouvez aussi choisir son programme vous-même, ouvrir sa page d'installation, ou, s'il demande une connexion, ouvrir un terminal sur sa commande de connexion." } },
+              { "@type": "Question", "name": "Comment savoir ce qui a changé après une mise à jour ?", "acceptedAnswer": { "@type": "Answer", "text": "Au premier lancement d'une nouvelle version, Pop vous le dit et la fenêtre « Quoi de neuf » s'ouvre : ce qui est nouveau, amélioré et corrigé. Elle se relit depuis Réglages › Système." } },
+              { "@type": "Question", "name": "Mes données quittent-elles mon ordinateur ?", "acceptedAnswer": { "@type": "Answer", "text": "Non. EWE Pop n'a ni compte ni télémétrie. Il ne contacte que votre agent et l'adresse des mises à jour, et range la clé de l'agent dans le trousseau du système." } },
               { "@type": "Question", "name": "Me gênera-t-il pendant une présentation ?", "acceptedAnswer": { "@type": "Answer", "text": "Non. Il se cache ou passe sur un autre écran dès qu'une application est en plein écran, pendant vos heures calmes ou quand un programme choisi est ouvert." } },
-              { "@type": "Question", "name": "Je n'ai pas d'agent IA. Que faire ?", "acceptedAnswer": { "@type": "Answer", "text": "EWE Works conçoit et programme des agents sur mesure, reliés à vos outils et livrés avec Ework : https://ewe.works" } }
+              { "@type": "Question", "name": "Je n'ai pas d'agent IA. Que faire ?", "acceptedAnswer": { "@type": "Answer", "text": "EWE Works conçoit et programme des agents sur mesure, reliés à vos outils et livrés avec EWE Pop : https://ewe.works" } }
             ]
           }
         ]
       }
     </script>
-    <script type="module" crossorigin src="./assets/index-ChXjJmCG.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/menu-BJQuW52p.js">
-    <link rel="modulepreload" crossorigin href="./assets/ework-CvajIBVy.js">
-    <link rel="stylesheet" crossorigin href="./assets/menu-D86-ZrPP.css">
-    <link rel="stylesheet" crossorigin href="./assets/ework-DvvG7TbW.css">
+    <script type="module" crossorigin src="./assets/menu-Dmudwn1U.js"></script>
+    <script type="module" crossorigin src="./assets/ework-CjS11GI3.js"></script>
+    <script type="module" crossorigin src="./assets/main-BK6ITXhR.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/menu-DJhoHVxU.css">
+    <link rel="stylesheet" crossorigin href="./assets/ework-BXxxMGpN.css">
   </head>
   <body>
     <a class="skip" href="#contenu">Aller au contenu</a>
 
     <header class="nav" data-nav>
-      <a class="brand" href="./" aria-label="Ework, accueil">
+      <a class="brand" href="./" aria-label="EWE Pop, accueil">
         <svg viewBox="0 0 240 194" aria-hidden="true"><path fill="currentColor" d="M148.3 19.7 121 58.7a1 1 0 0 1-1.7 0L90 20.8a8.4 8.4 0 0 0-12.8-.8L18.5 80.6a9 9 0 0 0 0 12.5l70.4 72.6a43.4 43.4 0 0 0 62.3 0l70.3-72.6a9 9 0 0 0 0-12.5l-60-62a8.4 8.4 0 0 0-13.2 1.1Z" /></svg>
-        <span>Ework</span>
+        <span>EWE Pop</span>
       </a>
       <nav class="menu" id="menu" aria-label="Menu principal">
         <a href="./" aria-current="page">Présentation</a>
         <a href="./docs.html">Documentation</a>
         <a href="https://ewe.works" rel="noopener">EWE Works</a>
-        <a class="btn btn-main menu-dl" href="#telecharger">Télécharger Ework</a>
+        <a class="btn btn-main menu-dl" href="#telecharger">Télécharger EWE Pop</a>
+        <div class="langs" role="group" aria-label="Langue · Language · اللغة">
+          <a href="./" hreflang="fr" lang="fr" aria-current="true">FR</a>
+          <a href="./en/" hreflang="en" lang="en">EN</a>
+          <a href="./ar/" hreflang="ar" lang="ar">عربي</a>
+        </div>
       </nav>
       <a class="btn btn-main btn-sm nav-dl" href="#telecharger">Télécharger</a>
       <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu" data-burger><span></span><span></span></button>
@@ -98,23 +130,23 @@
       <section class="hero wrap" aria-labelledby="titre">
         <div class="hero-copy">
           <h1 id="titre">Le compagnon de bureau de votre agent IA</h1>
-          <p class="lede">Ework vit au bord de vos fenêtres. Pendant que votre agent travaille, il vous montre ce qu'il fait : il cherche, rédige, range, et vous demande votre accord avant d'agir.</p>
+          <p class="lede">Pop vit au bord de vos fenêtres. Pendant que votre agent travaille, il vous montre ce qu'il fait : il cherche, rédige, range, et vous demande votre accord avant d'agir.</p>
           <div class="ctas">
             <a class="btn btn-main btn-lg" data-dl="main" href="https://github.com/maximelebatardsartre/ework/releases/latest">
               <span class="os-ico" data-os-ico></span><span data-dl-label>Télécharger pour Windows</span>
             </a>
             <a class="btn btn-ghost btn-lg" data-dl="alt" href="https://github.com/maximelebatardsartre/ework/releases/latest">
-              <span class="os-ico" data-os-ico-alt></span><span data-dl-alt-label>macOS (bêta)</span>
+              <span class="os-ico" data-os-ico-alt></span><span data-dl-alt-label>Télécharger pour macOS (bêta)</span>
             </a>
           </div>
           <dl class="facts">
             <div><dt>Prix</dt><dd>Gratuit, sans compte</dd></div>
             <div><dt>Systèmes</dt><dd>Windows 10 et 11 · macOS 11+</dd></div>
-            <div><dt>Version</dt><dd><span data-version>0.2.2</span> · <span data-size>4,7 Mo</span></dd></div>
+            <div><dt>Version</dt><dd><span data-version>0.2.8</span> · <span data-size>4,7 Mo</span></dd></div>
           </dl>
         </div>
 
-        <figure class="desk" data-desk aria-label="Démonstration : Ework sur le bord d'une fenêtre pendant que l'agent mène une mission">
+        <figure class="desk" data-desk aria-label="Démonstration : Pop sur le bord d'une fenêtre pendant que l'agent mène une mission">
           <div class="screen">
             <div class="win win-doc">
               <div class="win-bar"><i></i><i></i><i></i><span>rapport-cuivre.md</span></div>
@@ -126,7 +158,7 @@
               </div>
             </div>
             <div class="win win-chat">
-              <div class="win-bar"><i></i><i></i><i></i><span>Ework · Conversation</span></div>
+              <div class="win-bar"><i></i><i></i><i></i><span>EWE Pop · Conversation</span></div>
               <div class="win-body chat">
                 <p class="msg me" data-ask></p>
                 <p class="status" data-status><span class="spin"></span><span data-status-text>Prêt</span></p>
@@ -134,7 +166,7 @@
               </div>
               <div class="walkway" data-walkway>
                 <div class="bubble" data-bubble aria-live="polite"></div>
-                <button class="rig-host hero-rig" type="button" data-hero-rig aria-label="Cliquer sur Ework"></button>
+                <button class="rig-host hero-rig" type="button" data-hero-rig aria-label="Cliquer sur Pop"></button>
               </div>
             </div>
             <div class="toast" data-toast role="status"><b>Mission terminée</b><span>Rapport rangé dans vos documents</span></div>
@@ -148,13 +180,13 @@
       <section class="story wrap" id="agent" aria-labelledby="t-agent">
         <header class="head">
           <h2 id="t-agent">Une mission, du message au résultat</h2>
-          <p>Chaque geste d'Ework vient d'un vrai événement de votre agent : l'outil qu'il ouvre, le texte qu'il écrit, la question qu'il vous pose.</p>
+          <p>Chaque geste de Pop vient d'un vrai événement de votre agent : l'outil qu'il ouvre, le texte qu'il écrit, la question qu'il vous pose.</p>
         </header>
         <div class="story-grid">
           <ol class="steps" data-steps>
             <li data-step="listen" data-say="Fais le point sur mes devis en attente.">
               <h3>Vous lui écrivez</h3>
-              <p>Un clic sur Ework ouvre sa bulle, juste au-dessus de lui. Ou un raccourci clavier, depuis n'importe quel programme.</p>
+              <p>Un clic sur Pop ouvre sa bulle, juste au-dessus de lui. Ou un raccourci clavier, depuis n'importe quel programme.</p>
             </li>
             <li data-step="think" data-say="Je regarde ce qui est en attente…">
               <h3>Il réfléchit</h3>
@@ -166,11 +198,11 @@
             </li>
             <li data-step="ask" data-say="Relancer les 4 clients par e-mail ?" data-approve>
               <h3>Il demande votre accord</h3>
-              <p>Avant d'envoyer un e-mail ou de lancer une commande, l'agent attend. Vous approuvez ou refusez d'un clic. Si Ework est caché, une notification vous prévient.</p>
+              <p>Avant d'envoyer un e-mail ou de lancer une commande, l'agent attend. Vous approuvez ou refusez d'un clic. Si Pop est caché, une notification vous prévient.</p>
             </li>
             <li data-step="celebrate" data-say="C'est fait : 4 relances envoyées.">
               <h3>Il rend compte</h3>
-              <p>La réponse s'écrit dans la bulle, la mission rejoint votre historique, et Ework le fête, brièvement.</p>
+              <p>La réponse s'écrit dans la bulle, la mission rejoint votre historique, et Pop le fête, brièvement. Le lundi, il résume votre semaine en une phrase ; le détail est dans Progression.</p>
             </li>
           </ol>
           <div class="story-stage" aria-hidden="true">
@@ -184,11 +216,50 @@
         </div>
       </section>
 
+      <!-- ============ Editors ============ -->
+      <section class="editors wrap" id="editeurs" aria-labelledby="t-editeurs">
+        <div class="ed-copy">
+          <header class="head">
+            <h2 id="t-editeurs">Vos agents de code, suivis dans vos éditeurs</h2>
+            <p>Claude Code, Codex, Antigravity, Gemini CLI et Cursor préviennent EWE Pop à chaque étape. Tout arrive dans une page à part : Activité.</p>
+          </header>
+          <ul class="ed-points">
+            <li><b>Ses questions, d'un clic.</b> Claude Code vous demande quelque chose ; vous répondez depuis EWE Pop.</li>
+            <li><b>Une consigne pour la suite.</b> L'agent la reçoit quand il s'arrête, et continue avec elle.</li>
+            <li><b>Le détail en mots.</b> Fichiers modifiés, commandes lancées et leur résultat, gardés sur votre ordinateur.</li>
+          </ul>
+        </div>
+        <figure class="ed-shot" aria-label="La page Activité d'EWE Pop : une question de Claude Code et deux agents au travail">
+          <div class="ed-win">
+            <div class="win-bar"><i></i><i></i><i></i><span>EWE Pop · Activité</span></div>
+            <div class="ed-body">
+              <p class="ed-label">À traiter</p>
+              <div class="ed-card ed-ask">
+                <p class="ed-who"><svg class="ed-ico" viewBox="0 0 24 24" role="img" aria-label="Claude Code"><path fill="#D97757" d="M21 10.5h3v3h-3v3h-1.5v3H18v-3h-1.5v3H15v-3H9v3H7.5v-3H6v3H4.5v-3H3v-3H0v-3h3v-6h18Zm-15 0h1.5v-3H6Zm10.5 0H18v-3h-1.5z"/></svg>Claude Code <span>· ework</span></p>
+                <p class="ed-q">Quelle base de données pour les tests ?</p>
+                <div class="ed-chips"><span class="on">SQLite en mémoire</span><span>PostgreSQL local</span></div>
+              </div>
+              <p class="ed-label">En direct dans vos éditeurs</p>
+              <div class="ed-card">
+                <p class="ed-who"><svg class="ed-ico" viewBox="0 0 24 24" role="img" aria-label="Gemini CLI"><path fill="#8E75B2" d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg>Gemini CLI <span>· api</span><em>4 min</em></p>
+                <p class="ed-step">Lance <code>cargo test</code></p>
+                <ul class="ed-log"><li class="ok">Modifie <code>main.rs</code></li><li class="ok">Lance <code>cargo fmt</code></li></ul>
+              </div>
+              <div class="ed-card">
+                <p class="ed-who"><svg class="ed-ico" viewBox="0 0 24 24" role="img" aria-label="Cursor"><path fill="#FFFFFF" d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23"/></svg>Cursor <span>· site</span><em>1 min</em></p>
+                <p class="ed-step">Modifie <code>index.html</code></p>
+                <p class="ed-next">Consigne pour la suite : « Vérifie la version mobile »</p>
+              </div>
+            </div>
+          </div>
+        </figure>
+      </section>
+
       <!-- ============ States ============ -->
       <section class="states wrap" id="etats" aria-labelledby="t-etats">
         <header class="head">
           <h2 id="t-etats">84 animations, écrites une à une</h2>
-          <p>Chacune a son élan, son action et son retour au calme. Par-dessus, il respire, cligne des yeux et suit votre souris du regard. Passez sur une case pour la rejouer.</p>
+          <p>Chacune a son élan, son action et son retour au calme. Par-dessus, il respire, cligne des yeux et suit votre souris du regard. Après une longue mission, il soupire de soulagement ; fixé trop longtemps, il se montre un peu gêné. Passez sur une case pour la rejouer.</p>
         </header>
         <div class="state-grid" data-states></div>
         <p class="states-more"><a href="./animations.html">Voir les 84 animations et ce qui déclenche chacune</a></p>
@@ -199,29 +270,29 @@
         <div class="looks-copy">
           <header class="head">
             <h2 id="t-looks">Son apparence, à votre goût</h2>
-            <p>Couleur, yeux, bouche, couvre-chef, lunettes, col. Essayez ici : c'est le même Ework que dans l'application.</p>
+            <p>Couleur, yeux, bouche, couvre-chef, lunettes, col. Essayez ici : c'est le même Pop que dans l'application. En saison, l'application propose aussi un bonnet de Noël, une écharpe, une couronne de fleurs ou des lunettes de soleil.</p>
           </header>
           <div class="pickers" data-pickers></div>
         </div>
         <div class="looks-stage">
           <div class="rig-host looks-rig" data-looks-rig></div>
-          <button class="btn btn-ghost" type="button" data-random>Tirer au hasard</button>
+          <button class="btn btn-ghost" type="button" data-random>Tirer une tenue au hasard</button>
         </div>
       </section>
 
       <!-- ============ Trust ============ -->
       <section class="trust wrap" id="confiance" aria-labelledby="t-trust">
         <header class="head">
-          <h2 id="t-trust">Ce qu'Ework garde pour lui</h2>
+          <h2 id="t-trust">Ce qu'EWE Pop garde pour lui</h2>
           <p>Il voit passer le travail de votre agent. Rien de tout cela ne quitte votre ordinateur.</p>
         </header>
         <ul class="points">
-          <li><h3>Aucun compte, aucune télémétrie</h3><p>Ework ne contacte que votre agent et l'adresse des mises à jour. Pas d'inscription, pas de statistiques d'usage.</p></li>
+          <li><h3>Aucun compte, aucune télémétrie</h3><p>EWE Pop ne contacte que votre agent et l'adresse des mises à jour. Pas d'inscription, pas de statistiques d'usage.</p></li>
           <li><h3>La clé dans le trousseau</h3><p>La clé de votre agent et vos mots de passe vont dans le trousseau de Windows ou de macOS, jamais dans un fichier.</p></li>
           <li><h3>Discret au travail</h3><p>Il se cache ou change d'écran en plein écran, pendant vos heures calmes ou quand un programme choisi est ouvert.</p></li>
           <li><h3>Vous gardez la main</h3><p>L'agent demande avant d'agir. Les secrets qu'il écrit sont masqués avant d'entrer dans l'historique.</p></li>
-          <li><h3>Les fichiers de l'agent</h3><p>Parcourez, ouvrez et déposez des documents chez lui. Ework n'ouvre que les types sûrs ; le reste se télécharge.</p></li>
-          <li><h3>Des mises à jour signées</h3><p>Chaque version est signée et vérifiée avant d'être installée, et jamais pendant une présentation.</p></li>
+          <li><h3>Les fichiers de l'agent</h3><p>Parcourez, ouvrez et déposez des documents chez lui. EWE Pop n'ouvre que les types sûrs ; le reste se télécharge.</p></li>
+          <li><h3>Des mises à jour signées</h3><p>Chaque version est signée et vérifiée avant d'être installée, et jamais pendant une présentation. Après chacune, Pop vous dit ce qui a changé.</p></li>
         </ul>
       </section>
 
@@ -229,10 +300,10 @@
       <section class="ewe wrap" id="ewe-works" aria-labelledby="t-ewe">
         <div class="ewe-copy">
           <h2 id="t-ewe"><strong>EWE Works</strong> programme votre agent</h2>
-          <p><strong>Ework est gratuit pour tout le monde</strong> et se relie à votre agent IA, où qu'il tourne.</p>
-          <p>Il est né chez EWE Works, pour être le visage des agents que nous concevons sur mesure. <strong>Nous nous occupons de tout programmer</strong> : l'agent, ses outils, ses accès à vos logiciels, et Ework relié, prêt à l'emploi.</p>
+          <p><strong>EWE Pop est gratuit pour tout le monde</strong> et se relie à votre agent IA, où qu'il tourne.</p>
+          <p>Il est né chez EWE Works, pour être le visage des agents que nous concevons sur mesure. <strong>Nous nous occupons de tout programmer</strong> : l'agent, ses outils, ses accès à vos logiciels, et EWE Pop relié, prêt à l'emploi.</p>
           <div class="ctas">
-            <a class="btn btn-main btn-lg" href="https://ewe.works" rel="noopener">Confier mon agent à EWE Works</a>
+            <a class="btn btn-main btn-lg" href="https://ewe.works" rel="noopener">Demander un agent sur mesure</a>
             <a class="btn btn-ghost btn-lg" href="./docs.html">Lire la documentation</a>
           </div>
         </div>
@@ -242,7 +313,7 @@
             <li>Conception de l'agent, avec vous</li>
             <li>Programmation de ses outils</li>
             <li>Connexion à vos logiciels</li>
-            <li>Ework installé et relié</li>
+            <li>EWE Pop installé et relié</li>
           </ol>
         </div>
       </section>
@@ -253,19 +324,23 @@
           <h2 id="t-faq">Questions fréquentes</h2>
         </header>
         <div class="qa">
-          <details open><summary>Qu'est-ce qu'Ework ?</summary><p>Un compagnon de bureau gratuit pour Windows et macOS. Il vit au bord de vos fenêtres et montre ce que fait votre agent IA pendant qu'il travaille : il cherche, rédige, lit, range, vous demande votre accord.</p></details>
-          <details><summary>Ework est-il gratuit ?</summary><p>Oui : gratuit, sans compte et sans publicité. Il reste un logiciel propriétaire d'eSpri Studio, distribué par EWE Works.</p></details>
-          <details><summary>Avec quel agent fonctionne-t-il ?</summary><p>Il se relie à l'API d'un agent compatible, sur votre ordinateur, votre réseau ou un serveur. L'agent peut se régler lui-même et vous donner une seule ligne à coller. Les détails sont dans la <a href="./docs.html#relier">documentation</a>.</p></details>
-          <details><summary>Mes données quittent-elles mon ordinateur ?</summary><p>Non. Ework n'a ni compte ni télémétrie. Il ne contacte que votre agent et l'adresse des mises à jour, et range la clé de l'agent dans le trousseau du système.</p></details>
+          <details open><summary>Qu'est-ce qu'EWE Pop ?</summary><p>Un compagnon de bureau gratuit pour Windows et macOS. Il vit au bord de vos fenêtres et montre ce que fait votre agent IA pendant qu'il travaille : il cherche, rédige, lit, range, vous demande votre accord.</p></details>
+          <details><summary>EWE Pop est-il gratuit ?</summary><p>Oui : gratuit, sans compte et sans publicité. Il reste un logiciel propriétaire d'eSpri Studio, distribué par EWE Works.</p></details>
+          <details><summary>Avec quel agent fonctionne-t-il ?</summary><p>Il se relie à l'API d'un agent compatible, sur votre ordinateur, votre réseau ou un serveur. L'agent peut se régler lui-même et vous donner une seule ligne à coller. EWE Pop peut aussi lancer lui-même un agent de code, comme Claude Code, Codex ou Gemini CLI. Depuis la version 0.2.6, il parle aussi directement à un modèle avec votre propre clé API (Claude, ChatGPT, Gemini, Mistral, OpenRouter) ou à un modèle sur votre ordinateur (Ollama, LM Studio), et vous changez de modèle dans la conversation. Les détails sont dans la <a href="./docs.html#relier">documentation</a>.</p></details>
+          <details><summary>Suit-il Claude Code, Codex ou Cursor dans mes éditeurs ?</summary><p>Oui. Depuis la version 0.2.5, EWE Pop suit Claude Code, Codex, Antigravity, Gemini CLI et Cursor là où ils travaillent déjà. Vous voyez les fichiers modifiés et les commandes lancées, vous répondez aux questions de Claude Code d'un clic, et vous pouvez laisser une consigne que l'agent reçoit quand il s'arrête. Cursor et Antigravity sont suivis sans réponse aux demandes d'accord, et Antigravity ne reçoit pas de consigne. Les détails sont dans la <a href="./docs.html#editeurs">documentation</a>.</p></details>
+          <details><summary>En quelles langues existe EWE Pop ?</summary><p>En français, en anglais et en arabe. Depuis la version 0.2.7, l'application suit la langue de votre ordinateur, ou celle choisie dans Réglages › Système ; en arabe, toute la fenêtre se lit de droite à gauche. Votre agent reçoit aussi la consigne de vous répondre dans cette langue.</p></details>
+          <details><summary>Mon agent de code ne se connecte pas. Que faire ?</summary><p>Ouvrez sa fiche dans Réglages › Agents et testez-le. S'il ne répond pas, EWE Pop le cherche sur tout l'ordinateur et vérifie que chaque programme trouvé répond ; vous pouvez aussi choisir son programme vous-même, ouvrir sa page d'installation, ou, s'il demande une connexion, ouvrir un terminal sur sa commande de connexion.</p></details>
+          <details><summary>Comment savoir ce qui a changé après une mise à jour ?</summary><p>Au premier lancement d'une nouvelle version, Pop vous le dit et la fenêtre « Quoi de neuf » s'ouvre : ce qui est nouveau, amélioré et corrigé. Elle se relit depuis Réglages › Système.</p></details>
+          <details><summary>Mes données quittent-elles mon ordinateur ?</summary><p>Non. EWE Pop n'a ni compte ni télémétrie. Il ne contacte que votre agent et l'adresse des mises à jour, et range la clé de l'agent dans le trousseau du système.</p></details>
           <details><summary>Me gênera-t-il pendant une présentation ?</summary><p>Non. Il se cache ou passe sur un autre écran dès qu'une application est en plein écran, pendant vos heures calmes ou quand un programme choisi est ouvert.</p></details>
-          <details><summary>Je n'ai pas d'agent IA. Que faire ?</summary><p><strong>EWE Works conçoit et programme des agents sur mesure</strong>, reliés à vos outils et livrés avec Ework. <a href="https://ewe.works" rel="noopener">Découvrir EWE Works</a></p></details>
+          <details><summary>Je n'ai pas d'agent IA. Que faire ?</summary><p><strong>EWE Works conçoit et programme des agents sur mesure</strong>, reliés à vos outils et livrés avec EWE Pop. <a href="https://ewe.works" rel="noopener">Découvrir EWE Works</a></p></details>
         </div>
       </section>
 
       <!-- ============ Download ============ -->
       <section class="final wrap" id="telecharger" aria-labelledby="t-dl">
         <div class="crowd" data-crowd aria-hidden="true"></div>
-        <h2 id="t-dl">Télécharger Ework</h2>
+        <h2 id="t-dl">Télécharger EWE Pop</h2>
         <p class="final-lede">Gratuit, sans droits administrateur. Il se relie à votre agent en une ligne.</p>
         <div class="dl-cards">
           <a class="dl-card" data-dl="win" href="https://github.com/maximelebatardsartre/ework/releases/latest">
@@ -281,14 +356,14 @@
             <small data-meta="mac">Image disque .dmg</small>
           </a>
         </div>
-        <p class="note">Sur Mac, Ework n'est pas encore notarié par Apple. Au premier lancement, ouvrez <b>Réglages Système › Confidentialité et sécurité</b>, puis choisissez <b>Ouvrir quand même</b>. <a href="https://github.com/maximelebatardsartre/ework#installer-ework">Voir l'installation pas à pas</a></p>
+        <p class="note">Sur Mac, EWE Pop n'est pas encore notarié par Apple. Au premier lancement, ouvrez <b>Réglages Système › Confidentialité et sécurité</b>, puis choisissez <b>Ouvrir quand même</b>. <a href="https://github.com/maximelebatardsartre/ework#installer-ewe-pop">Voir l'installation pas à pas</a></p>
       </section>
     </main>
 
     <footer class="foot wrap">
       <div class="foot-brand">
         <svg viewBox="0 0 240 194" aria-hidden="true"><path fill="currentColor" d="M148.3 19.7 121 58.7a1 1 0 0 1-1.7 0L90 20.8a8.4 8.4 0 0 0-12.8-.8L18.5 80.6a9 9 0 0 0 0 12.5l70.4 72.6a43.4 43.4 0 0 0 62.3 0l70.3-72.6a9 9 0 0 0 0-12.5l-60-62a8.4 8.4 0 0 0-13.2 1.1Z" /></svg>
-        <p><b>Ework</b>, un projet <a href="https://ewe.works" rel="noopener">EWE Works</a>. Développé par eSpri Studio, tous droits réservés.</p>
+        <p><b>EWE Pop</b>, un projet <a href="https://ewe.works" rel="noopener">EWE Works</a>. Développé par eSpri Studio, tous droits réservés.</p>
       </div>
       <nav aria-label="Liens du pied de page">
         <a href="./docs.html">Documentation</a>
@@ -297,7 +372,7 @@
         <a href="https://github.com/maximelebatardsartre/ework/blob/main/LICENCE-UTILISATION.md">Licence</a>
         <a href="https://github.com/maximelebatardsartre/ework/blob/main/CONFIDENTIALITE.md">Confidentialité</a>
         <a href="https://github.com/maximelebatardsartre/ework/blob/main/SECURITY.md">Sécurité</a>
-        <a href="mailto:contact@ewe.works?subject=%5BEWORK-BUG%5D%20v%3F%20%C2%B7%20syst%C3%A8me%20%C2%B7%20&amp;body=Ce%20qui%20s%27est%20pass%C3%A9%20%3A%0A%0APour%20le%20reproduire%20%3A%0A%0A%28Joignez%20vos%20captures%20d%27%C3%A9cran.%20Depuis%20Ework%2C%20R%C3%A9glages%20%E2%80%BA%20Signaler%20un%20probl%C3%A8me%20pr%C3%A9pare%20ce%20mail%20pour%20vous.%29%0A">Signaler un bug</a>
+        <a href="mailto:contact@ewe.works?subject=%5BEWORK-BUG%5D%20v%3F%20%C2%B7%20syst%C3%A8me%20%C2%B7%20&amp;body=Ce%20qui%20s%27est%20pass%C3%A9%20%3A%0A%0APour%20le%20reproduire%20%3A%0A%0A%28Joignez%20vos%20captures%20d%27%C3%A9cran.%20Depuis%20EWE%20Pop%2C%20R%C3%A9glages%20%E2%80%BA%20Signaler%20un%20probl%C3%A8me%20pr%C3%A9pare%20ce%20mail%20pour%20vous.%29%0A">Signaler un bug</a>
       </nav>
     </footer>
   </body>
