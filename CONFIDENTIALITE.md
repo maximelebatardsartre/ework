@@ -15,8 +15,14 @@ EWE Pop est conçu pour garder vos données sur votre ordinateur.
 | --- | --- | --- |
 | **L'agent que vous avez relié**, à l'adresse que vous avez donnée | Quand vous lui écrivez, et de temps en temps pour ses tâches prévues et ses fichiers | Vos messages, les fichiers que vous joignez, et ce que vous avez accepté d'envoyer |
 | **Ce dépôt GitHub** | Au lancement puis toutes les 6 heures, si les mises à jour sont activées | Une simple demande du numéro de la dernière version, sans donnée personnelle |
+| **huggingface.co** | Une seule fois, quand vous cliquez sur « Télécharger » dans « Réglages › Pop › Voix » | Une simple demande du modèle de reconnaissance de la voix, sans donnée personnelle |
+| **OpenAI** | Seulement si vous avez choisi la reconnaissance par OpenAI, à chaque message dicté | L'audio de ce message, avec votre clé OpenAI |
 
 Rien d'autre. Vers l'agent, EWE Pop n'accepte que HTTPS, ou HTTP vers votre ordinateur ou votre réseau privé ; il le vérifie à chaque connexion.
+
+## La voix
+
+Quand vous dictez un message, le son du micro reste en mémoire le temps d'être transcrit, puis disparaît : il n'est jamais écrit sur le disque. Par défaut, la transcription se fait sur votre ordinateur, avec un modèle téléchargé depuis huggingface.co uniquement quand vous le demandez. L'audio ne part chez OpenAI que si vous choisissez ce moteur dans les réglages, avec votre propre clé.
 
 ## Ce qu'EWE Pop regarde sur votre ordinateur
 

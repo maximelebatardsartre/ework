@@ -44,6 +44,7 @@ Pop is the heart of the EWE logo, drawn and animated entirely in code. He walks 
 | **A bubble above him** | Click Pop: you type a mission, the answer appears there, and one line says what the agent is doing. You approve or decline what it asks, and you can stop it. Shortcut: `Alt + Shift + Space`. |
 | **A full window** | Seven sections: Chat, Activity, Missions, Files, Progress, Look, Settings. Conversations are kept on your computer. |
 | **Your coding agents** | He launches Claude Code, Codex, Gemini CLI, Antigravity, GitHub Copilot or Cursor on your computer, and follows the ones working in your editors. If he cannot find one, he looks for it and checks that it responds. |
+| **Talk to him** | Hold `Alt + Shift + V` or click the mic: Pop listens, and the text goes to the agent. Recognition runs on your computer (Whisper), in French, English and Arabic; the audio never leaves it. |
 | **In three languages** | French, English and Arabic (right to left). He follows your computer’s language, or the one chosen in Settings. |
 | **He looks like you** | Color, eyes, mouth, headwear, glasses, collar, glow, name: everyone makes their own. |
 | **He lives alongside you** | A hello in the morning, coffee, lunch, yawns in the evening, sleep at night. He reacts to a copy, to a file you hand him, to music, to your return. |
@@ -155,7 +156,7 @@ EWE Pop is published **only** on this page. An installer found anywhere else is 
 
 In EWE Pop, **Settings › Report a problem** (or “Report a problem…” in the menu of the icon next to the clock): describe what is wrong and add your screenshots. EWE Pop prepares the email to contact@ewe.works, opens your mail app and the attachments folder. It sends nothing by itself.
 
-Without EWE Pop at hand, write to contact@ewe.works with a subject in the form `[EWORK-BUG] v0.2.7 · Windows 11 · what is wrong`.
+Without EWE Pop at hand, write to contact@ewe.works with a subject in the form `[EWORK-BUG] v0.3.0 · Windows 11 · what is wrong`.
 
 ## Privacy
 

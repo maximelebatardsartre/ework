@@ -44,6 +44,7 @@ Pop est le cœur du logo EWE, dessiné et animé entièrement en code. Il marche
 | **Une bulle au-dessus de lui** | Un clic sur Pop : vous écrivez une mission, la réponse s'y écrit, une ligne dit ce que fait l'agent. Vous approuvez ou refusez ce qu'il demande, vous l'arrêtez. Raccourci : `Alt + Maj + Espace`. |
 | **Une fenêtre complète** | Sept rubriques : Conversation, Activité, Missions, Fichiers, Progression, Apparence, Réglages. Les conversations sont gardées sur votre ordinateur. |
 | **Vos agents de code** | Il lance Claude Code, Codex, Gemini CLI, Antigravity, GitHub Copilot ou Cursor sur votre ordinateur, et suit ceux qui travaillent dans vos éditeurs. S'il n'en trouve pas un, il le cherche et vérifie qu'il répond. |
+| **Parlez-lui** | Maintenez `Alt + Maj + V` ou cliquez sur le micro : Pop vous écoute, et le texte part à l'agent. Reconnaissance sur votre ordinateur (Whisper), en français, anglais et arabe ; l'audio n'en sort pas. |
 | **En trois langues** | Français, anglais et arabe (de droite à gauche). Il suit la langue de votre ordinateur, ou celle choisie dans Réglages. |
 | **Il vous ressemble** | Couleur, yeux, bouche, couvre-chef, lunettes, col, lueur, nom : chacun fait le sien. |
 | **Il vit avec vous** | Salut le matin, café, déjeuner, bâillements le soir, sommeil la nuit. Il réagit à une copie, à un fichier qu'on lui tend, à la musique, à votre retour. |
@@ -155,7 +156,7 @@ EWE Pop n'est publié **que** sur cette page. Un installeur trouvé ailleurs n'e
 
 Dans EWE Pop, **Réglages › Signaler un problème** (ou « Signaler un problème… » dans le menu de l'icône près de l'horloge) : décrivez ce qui ne va pas et ajoutez vos captures d'écran. EWE Pop prépare le mail pour contact@ewe.works, ouvre votre messagerie et le dossier des pièces jointes. Il n'envoie rien lui-même.
 
-Sans EWE Pop sous la main, écrivez à contact@ewe.works avec un objet de la forme `[EWORK-BUG] v0.2.7 · Windows 11 · ce qui ne va pas`.
+Sans EWE Pop sous la main, écrivez à contact@ewe.works avec un objet de la forme `[EWORK-BUG] v0.3.0 · Windows 11 · ce qui ne va pas`.
 
 ## Confidentialité
 

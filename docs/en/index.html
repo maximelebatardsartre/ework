@@ -41,6 +41,7 @@
             "name": "EWE Pop",
             "description": "Animated desktop companion that shows in real time what an artificial intelligence agent is doing: tools in use, writing, requests for approval. It connects to your agent's API and follows coding agents in your editors.",
             "featureList": [
+              "Talk to Pop: speech recognition on your computer (Whisper), in French, English and Arabic",
               "An animated character that shows in real time what your AI agent is doing: tool in use, writing, request for approval",
               "Agent approval requests accepted or declined in one click",
               "Follows Claude Code, Codex, Antigravity, Gemini CLI and Cursor in your editors",
@@ -60,7 +61,7 @@
             "applicationCategory": "DesktopEnhancementApplication",
             "applicationSubCategory": "AI agent assistant",
             "operatingSystem": "Windows 10, Windows 11, macOS 11 or later",
-            "softwareVersion": "0.2.8",
+            "softwareVersion": "0.3.0",
             "inLanguage": "en",
             "isAccessibleForFree": true,
             "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
@@ -81,6 +82,7 @@
           {
             "@type": "FAQPage",
             "mainEntity": [
+              { "@type": "Question", "name": "Can I talk to Pop?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, since version 0.3.0: hold Alt+Shift+V, or click the mic in the bubble. Pop listens, then the text goes to the agent. Recognition (Whisper) runs on your computer, in French, English and Arabic; the audio never leaves it. OpenAI is an option, with your own key." } },
               { "@type": "Question", "name": "What is EWE Pop?", "acceptedAnswer": { "@type": "Answer", "text": "A free desktop companion for Windows and macOS. It lives on the edge of your windows and shows what your AI agent is doing while it works: searching, writing, reading, filing, asking for your approval." } },
               { "@type": "Question", "name": "Is EWE Pop free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes: free, with no account and no ads. It remains proprietary software from eSpri Studio, distributed by EWE Works." } },
               { "@type": "Question", "name": "Which agent does it work with?", "acceptedAnswer": { "@type": "Answer", "text": "It connects to the API of a compatible agent, on your computer, your network or a server. The agent can set itself up and give you a single line to paste. EWE Pop can also start a coding agent itself, such as Claude Code, Codex or Gemini CLI. Since version 0.2.6, it also talks directly to a model with your own API key (Claude, ChatGPT, Gemini, Mistral, OpenRouter) or to a model on your computer (Ollama, LM Studio), and you switch models in the conversation." } },
@@ -97,8 +99,8 @@
       }
     </script>
     <script type="module" crossorigin src="../assets/menu-Dmudwn1U.js"></script>
-    <script type="module" crossorigin src="../assets/ework-CjS11GI3.js"></script>
-    <script type="module" crossorigin src="../assets/main-BK6ITXhR.js"></script>
+    <script type="module" crossorigin src="../assets/ework-C7pneBnv.js"></script>
+    <script type="module" crossorigin src="../assets/main-DfjJhupq.js"></script>
     <link rel="stylesheet" crossorigin href="../assets/menu-DJhoHVxU.css">
     <link rel="stylesheet" crossorigin href="../assets/ework-BXxxMGpN.css">
   </head>
@@ -142,7 +144,7 @@
           <dl class="facts">
             <div><dt>Price</dt><dd>Free, no account</dd></div>
             <div><dt>Systems</dt><dd>Windows 10 and 11 · macOS 11+</dd></div>
-            <div><dt>Version</dt><dd><span data-version>0.2.8</span> · <span data-size>4.7 MB</span></dd></div>
+            <div><dt>Version</dt><dd><span data-version>0.3.0</span> · <span data-size>4.7 MB</span></dd></div>
           </dl>
         </div>
 
@@ -325,6 +327,7 @@
         </header>
         <div class="qa">
           <details open><summary>What is EWE Pop?</summary><p>A free desktop companion for Windows and macOS. It lives on the edge of your windows and shows what your AI agent is doing while it works: searching, writing, reading, filing, asking for your approval.</p></details>
+          <details><summary>Can I talk to Pop?</summary><p>Yes, since version 0.3.0: hold Alt+Shift+V, or click the mic in the bubble. Pop listens, then the text goes to the agent. Recognition (Whisper) runs on your computer, in French, English and Arabic; the audio never leaves it. OpenAI is an option, with your own key.</p></details>
           <details><summary>Is EWE Pop free?</summary><p>Yes: free, with no account and no ads. It remains proprietary software from eSpri Studio, distributed by EWE Works.</p></details>
           <details><summary>Which agent does it work with?</summary><p>It connects to the API of a compatible agent, on your computer, your network or a server. The agent can set itself up and give you a single line to paste. EWE Pop can also start a coding agent itself, such as Claude Code, Codex or Gemini CLI. Since version 0.2.6, it also talks directly to a model with your own API key (Claude, ChatGPT, Gemini, Mistral, OpenRouter) or to a model on your computer (Ollama, LM Studio), and you switch models in the conversation. The details are in the <a href="./docs.html#relier">documentation</a>.</p></details>
           <details><summary>Does it follow Claude Code, Codex or Cursor in my editors?</summary><p>Yes. Since version 0.2.5, EWE Pop follows Claude Code, Codex, Antigravity, Gemini CLI and Cursor where they already work. You see the files changed and the commands run, you answer Claude Code's questions in one click, and you can leave an instruction that the agent receives when it stops. Cursor and Antigravity are followed without answers to approval requests, and Antigravity does not receive instructions. The details are in the <a href="./docs.html#editeurs">documentation</a>.</p></details>
