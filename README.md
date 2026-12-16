@@ -25,6 +25,8 @@
 
 Pop est le cœur du logo EWE, dessiné et animé entièrement en code. Il marche sur le bord de vos fenêtres, saute de l'une à l'autre, suit l'heure de la journée, réagit à la souris, et se fait discret dès qu'une application passe en plein écran.
 
+Vous avez un Stream Deck ? [**EWE Controller**](https://maximelebatardsartre.github.io/ewe-controller/), gratuit, met vos agents et Pop sur vos touches. Il marche seul, et se relie à EWE Pop d'un appui (Réglages › Appareils).
+
 ## Sommaire
 
 - [Ce que fait EWE Pop](#ce-que-fait-ewe-pop)
